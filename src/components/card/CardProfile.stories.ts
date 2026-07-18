@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { within, userEvent, expect } from '@storybook/test';
 
 import { CardProfile } from './CardProfile';
-import { faNpm } from '@fortawesome/free-brands-svg-icons';
 
 const meta = {
   title: 'Components/Card/CardProfile',

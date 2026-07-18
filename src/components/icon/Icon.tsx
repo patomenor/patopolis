@@ -1,33 +1,48 @@
 import React from 'react';
+import type { IconType } from 'react-icons';
 
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { GiPlasticDuck } from 'react-icons/gi';
+import {
+  FaSun, FaMoon,
+  FaGithub, FaInstagram, FaLinkedin, FaMastodon,
+  FaWhatsapp, FaEnvelope, FaGlobeAmericas,
+  FaCheckCircle, FaTools, FaExclamationCircle, FaTimesCircle, FaQuestionCircle,
+  FaArrowUp, FaArrowLeft,
+} from 'react-icons/fa';
+import { FiMonitor } from 'react-icons/fi';
 
-import { IconName, IconPrefix, library, SizeProp } from '@fortawesome/fontawesome-svg-core';
-import { far } from '@fortawesome/free-regular-svg-icons';
-import { fas } from '@fortawesome/free-solid-svg-icons';
-import { fab } from '@fortawesome/free-brands-svg-icons';
+const icons: Record<string, IconType> = {
+  sun: FaSun,
+  moon: FaMoon,
+  monitor: FiMonitor,
+  duck: GiPlasticDuck,
+  github: FaGithub,
+  instagram: FaInstagram,
+  linkedin: FaLinkedin,
+  mastodon: FaMastodon,
+  whatsapp: FaWhatsapp,
+  envelope: FaEnvelope,
+  globe: FaGlobeAmericas,
+  check: FaCheckCircle,
+  tools: FaTools,
+  exclamation: FaExclamationCircle,
+  times: FaTimesCircle,
+  question: FaQuestionCircle,
+  'arrow-up': FaArrowUp,
+  'arrow-left': FaArrowLeft,
+};
 
-// Need be added
-library.add(far, fas, fab);
+export type IconName = keyof typeof icons;
 
 type IconProps = {
-    prefix: IconPrefix;
-    name: IconName;
-    size: SizeProp;
-}
-
-export function Icon({
-    prefix,
-    name,
-    size = 'md',
-    ...props
-}: IconProps) {
-
-    return (
-      <>
-        <div>
-          <FontAwesomeIcon icon={[prefix, name]} size={size} />
-        </div>
-      </>
-    );
+  name: IconName;
+  className?: string;
+  size?: number;
+  [key: string]: any;
 };
+
+export function Icon({ name, className, size, ...rest }: IconProps) {
+  const IconComponent = icons[name];
+  if (!IconComponent) return null;
+  return <IconComponent className={className} size={size} {...rest} />;
+}

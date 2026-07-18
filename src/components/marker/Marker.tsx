@@ -1,17 +1,12 @@
 import React from 'react';
 
-import { Icon } from '../icon/Icon';
-
-
 type Colours = 'slate' | 'gray' | 'zinc' | 'neutral' | 'stone' | 'red' | 'orange' | 'amber' | 'yellow' | 'lime' | 'green' | 'emerald' | 'teal' | 'cyan' | 'sky' | 'blue' | 'indigo' | 'violet' | 'purple' | 'fuchsia' | 'pink' | 'rose';
 type Radius = 'rounded-none' | 'rounded-sm' | 'rounded' | 'rounded-md' | 'rounded-lg' | 'rounded-full';
 type Weights = '50' | '100' | '200' | '300' | '400' | '500' | '600' | '700' | '800' | '900' | '950';
 
 interface MarkerProps {
   text: string;
-  iconPrefix?: string;
-  iconName?: string;
-  iconSize?: string;
+  icon?: React.ReactNode;
   radius?: Radius;
   colorWeight?: Weights;
   colorName?: Colours;
@@ -21,9 +16,7 @@ interface MarkerProps {
 
 export const Marker = ({
   text,
-  iconPrefix,
-  iconName,
-  iconSize,
+  icon,
   radius = 'rounded-sm',
   colorWeight = '100',
   colorName = 'gray',
@@ -36,11 +29,11 @@ export const Marker = ({
   const bgColor = `bg-${backgroundColorName}-${backgroundColorWeight}`;
   const classNamesContainer = ['me-2', 'inline-flex', 'items-center', radius, 'px-2.5', 'py-0.5', 'text-xs', 'font-medium', bgColor, textColor].join(' ');
   const classNamesIcon = ['mr-1'].join(' ');
-  const icon = (iconPrefix && iconName) ? <span className={classNamesIcon}><Icon prefix={iconPrefix} name={iconName} size='xs' /></span> : null;
+  const renderIcon = icon ? <span className={classNamesIcon}>{icon}</span> : null;
 
   return (
     <div className={classNamesContainer}>
-      {icon}
+      {renderIcon}
       {text}
     </div>
   );

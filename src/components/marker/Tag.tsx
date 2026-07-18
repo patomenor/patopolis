@@ -1,4 +1,5 @@
 import React from 'react';
+import { FaHashtag } from 'react-icons/fa';
 
 import { Marker } from './Marker';
 
@@ -13,6 +14,6 @@ export const Tag = ({
 }: TagProps) => {
 
   return (
-    <Marker iconPrefix='fas' iconName='hashtag' text={text} />
+    <Marker icon={<FaHashtag />} text={text} />
   );
 };

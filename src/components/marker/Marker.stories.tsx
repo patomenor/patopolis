@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { within, userEvent, expect } from '@storybook/test';
+import React from 'react';
+import { FaTag } from 'react-icons/fa';
 
 import { Marker } from './Marker';
 
@@ -33,8 +35,7 @@ export const NoIcon: Story = {
 export const WithIcon: Story = {
   args: {
     text: 'awesomeMaker',
-    iconPrefix: 'fas',
-    iconName: 'tag',
+    icon: <FaTag />,
     radius: 'rounded-sm',
     colorWeight: '100',
     colorName: 'gray',
