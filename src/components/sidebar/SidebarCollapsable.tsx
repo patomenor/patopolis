@@ -11,7 +11,7 @@ import {
   FiTag,
   FiUsers,
 } from "react-icons/fi";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 
 export const SidebarCollapsable = () => {
