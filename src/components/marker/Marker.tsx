@@ -4,7 +4,7 @@ type Colours = 'slate' | 'gray' | 'zinc' | 'neutral' | 'stone' | 'red' | 'orange
 type Radius = 'rounded-none' | 'rounded-sm' | 'rounded' | 'rounded-md' | 'rounded-lg' | 'rounded-full';
 type Weights = '50' | '100' | '200' | '300' | '400' | '500' | '600' | '700' | '800' | '900' | '950';
 
-interface MarkerProps {
+export interface MarkerProps {
   text: string;
   icon?: React.ReactNode;
   radius?: Radius;

@@ -4,7 +4,7 @@ import { FaHashtag } from 'react-icons/fa';
 import { Marker } from './Marker';
 
 
-interface TagProps {
+export interface TagProps {
   text: string;
 }
 

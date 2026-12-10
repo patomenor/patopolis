@@ -13,7 +13,7 @@ type FooterLinks = {
   name: string;
 }
 
-interface CardProfileProps {
+export interface CardProfileProps {
   /**
    * Separador entre os links do rodapé
    */

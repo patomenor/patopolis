@@ -7,7 +7,7 @@ type User = {
   name: string;
 };
 
-interface ClassicProps {
+export interface ClassicProps {
   user?: User;
   onLogin?: () => void;
   onLogout?: () => void;

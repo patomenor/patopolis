@@ -2,7 +2,7 @@ import React from 'react';
 
 import { TypographDivider } from '../typograph/TypographDivider';
 
-interface AuthLoginProps {
+export interface AuthLoginProps {
   text: string;
   /** Exibe os botões de login social */
   social?: boolean;

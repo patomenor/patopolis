@@ -20,7 +20,7 @@ type ItemList = {
 /**
  * Profile contents
  */
-interface FeatureGridProps {
+export interface FeatureGridProps {
     /**
      * Profile contents
      */

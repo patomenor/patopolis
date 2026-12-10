@@ -34,7 +34,7 @@ const icons = {
 
 export type IconName = keyof typeof icons;
 
-type IconProps = {
+export type IconProps = {
   name: IconName;
   className?: string;
   size?: number;

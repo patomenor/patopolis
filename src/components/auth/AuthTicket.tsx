@@ -2,7 +2,7 @@ import React from 'react';
 
 
 
-interface AuthTicketProps {
+export interface AuthTicketProps {
   text: string;
 }
 

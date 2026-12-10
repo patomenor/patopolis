@@ -1,6 +1,6 @@
 import React from 'react';
 
-interface TypographDividerProps {
+export interface TypographDividerProps {
   /** Texto exibido no meio da linha. Sem texto, renderiza só a linha. */
   text?: string;
 }
