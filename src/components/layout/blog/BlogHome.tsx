@@ -1,8 +1,9 @@
 import React from 'react';
 
-import { BannerSimpleVerticalCta } from '../../banner/BannerSimpleVerticalCta';
+import { BannerHero } from '../../banner/BannerHero';
+import { BannerNewsletter } from '../../banner/BannerNewsletter';
 import { Tag } from '../../marker/Tag';
-import { PageShell } from '../PageShell';
+import { BlogShell } from './BlogShell';
 
 const POSTS = [
   { date: '2022-04-04', title: '7 rules of effective marketing', tags: ['marketing', 'growth'] },
@@ -11,8 +12,8 @@ const POSTS = [
 ];
 
 export const BlogHome = () => (
-  <PageShell>
-    <BannerSimpleVerticalCta title="Blog" description="Notas sobre desenvolvimento, design e infraestrutura." />
+  <BlogShell>
+    <BannerHero title="Blog" description="Notas sobre desenvolvimento, design e infraestrutura." tone="gradient" />
     <div className="mx-auto max-w-screen-md space-y-4 px-4 pb-16">
       {POSTS.map((post) => (
         <article key={post.title} className="card bg-base-200">
@@ -28,5 +29,6 @@ export const BlogHome = () => (
         </article>
       ))}
     </div>
-  </PageShell>
+    <BannerNewsletter title="Receba os novos posts" tone="muted" />
+  </BlogShell>
 );

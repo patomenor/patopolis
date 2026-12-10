@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { BannerImageHorizontalCta } from '../../banner/BannerImageHorizontalCta';
+import { BannerCta } from '../../banner/BannerCta';
+import { BannerSplit } from '../../banner/BannerSplit';
 import { FeatureGrid } from '../../feature/FeatureGrid';
 import { PageShell } from '../PageShell';
 
@@ -9,7 +10,15 @@ const description =
 
 export const LandingPageServices = () => (
   <PageShell>
-    <BannerImageHorizontalCta />
+    <BannerSplit
+      title="Soluções para o seu projeto"
+      description="Da ideia ao deploy, com foco em qualidade e prazos."
+      img="https://placehold.co/912x540"
+      actions={[
+        { label: 'Fale conosco', href: '#contato' },
+        { label: 'Ver serviços', href: '#servicos' },
+      ]}
+    />
     <FeatureGrid
       title="Serviços"
       description="O que podemos fazer pelo seu projeto."
@@ -18,6 +27,11 @@ export const LandingPageServices = () => (
         { title: 'Desenvolvimento', description },
         { title: 'Infraestrutura', description },
       ]}
+    />
+    <BannerCta
+      title="Vamos conversar?"
+      description="Conte sobre seu projeto e receba uma proposta."
+      actions={[{ label: 'Entrar em contato', href: '#contato' }]}
     />
   </PageShell>
 );

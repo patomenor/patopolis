@@ -30,17 +30,26 @@ const SIZES: Record<Size, string> = {
   xl: 'btn-xl',
 };
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Texto do botão (ou use `children`). */
-  label?: React.ReactNode;
+export type ButtonVariant = keyof typeof VARIANTS;
+
+export interface ButtonStyleProps {
   /** Cor do tema daisyUI. Sem cor, usa o estilo padrão do `btn`. */
   color?: Color;
   /** Estilo visual. */
-  variant?: keyof typeof VARIANTS;
+  variant?: ButtonVariant;
   /** Tamanho. */
   size?: Size;
   /** Ocupa toda a largura disponível. */
   block?: boolean;
+}
+
+/** Classes do `btn` do daisyUI; útil para estilizar links como botões. */
+export const buttonClassName = ({ color, variant = 'solid', size = 'md', block = false }: ButtonStyleProps = {}) =>
+  cx('btn', color && COLORS[color], VARIANTS[variant], SIZES[size], block && 'btn-block');
+
+export interface ButtonProps extends ButtonStyleProps, Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'color'> {
+  /** Texto do botão (ou use `children`). */
+  label?: React.ReactNode;
 }
 
 /**
@@ -50,18 +59,14 @@ export const Button = ({
   label,
   children,
   color,
-  variant = 'solid',
-  size = 'md',
-  block = false,
+  variant,
+  size,
+  block,
   type = 'button',
   className,
   ...props
 }: ButtonProps) => (
-  <button
-    type={type}
-    className={cx('btn', color && COLORS[color], VARIANTS[variant], SIZES[size], block && 'btn-block', className)}
-    {...props}
-  >
+  <button type={type} className={cx(buttonClassName({ color, variant, size, block }), className)} {...props}>
     {children ?? label}
   </button>
 );

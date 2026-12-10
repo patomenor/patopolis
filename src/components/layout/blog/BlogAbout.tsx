@@ -1,10 +1,10 @@
 import React from 'react';
 
 import { CardProfile } from '../../card/CardProfile';
-import { PageShell } from '../PageShell';
+import { BlogShell } from './BlogShell';
 
 export const BlogAbout = () => (
-  <PageShell>
+  <BlogShell>
     <div className="flex justify-center px-4 py-16">
       <CardProfile
         img="https://placehold.co/200x200"
@@ -20,5 +20,5 @@ export const BlogAbout = () => (
         ]}
       />
     </div>
-  </PageShell>
+  </BlogShell>
 );

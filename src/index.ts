@@ -12,12 +12,17 @@ export { AuthTicket } from './components/auth/AuthTicket';
 export type { AuthTicketProps } from './components/auth/AuthTicket';
 
 // Banner
-export { BannerImageHorizontalCta } from './components/banner/BannerImageHorizontalCta';
-export type { BannerImageHorizontalCtaProps } from './components/banner/BannerImageHorizontalCta';
-export { BannerNewsletterVerticalCta } from './components/banner/BannerNewsletterVerticalCta';
-export type { BannerNewsletterVerticalCtaProps } from './components/banner/BannerNewsletterVerticalCta';
-export { BannerSimpleVerticalCta } from './components/banner/BannerSimpleVerticalCta';
-export type { BannerSimpleVerticalCtaProps } from './components/banner/BannerSimpleVerticalCta';
+export { BannerBackground } from './components/banner/BannerBackground';
+export type { BannerBackgroundProps } from './components/banner/BannerBackground';
+export { BannerCta } from './components/banner/BannerCta';
+export type { BannerCtaProps } from './components/banner/BannerCta';
+export { BannerHero } from './components/banner/BannerHero';
+export type { BannerHeroProps } from './components/banner/BannerHero';
+export { BannerNewsletter } from './components/banner/BannerNewsletter';
+export type { BannerNewsletterProps } from './components/banner/BannerNewsletter';
+export { BannerSplit } from './components/banner/BannerSplit';
+export type { BannerSplitProps } from './components/banner/BannerSplit';
+export type { BannerAction, BannerTone } from './components/banner/shared';
 
 // Card
 export { CardProfile } from './components/card/CardProfile';
@@ -29,7 +34,8 @@ export type { FeatureGridProps, FeatureItem } from './components/feature/Feature
 
 // Form
 export { Button } from './components/form/Button';
-export type { ButtonProps } from './components/form/Button';
+export { buttonClassName } from './components/form/Button';
+export type { ButtonProps, ButtonStyleProps, ButtonVariant } from './components/form/Button';
 
 // Icon
 export { Icon } from './components/icon/Icon';
@@ -43,7 +49,7 @@ export type { TagProps } from './components/marker/Tag';
 
 // Menu
 export { Classic } from './components/menu/Classic';
-export type { ClassicProps } from './components/menu/Classic';
+export type { ClassicProps, MenuLink } from './components/menu/Classic';
 
 // Sidebar
 export { SidebarCollapsable } from './components/sidebar/SidebarCollapsable';

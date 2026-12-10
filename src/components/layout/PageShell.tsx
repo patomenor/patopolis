@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Classic } from '../menu/Classic';
+import { Classic, type MenuLink } from '../menu/Classic';
 
 type User = {
   name: string;
@@ -8,17 +8,23 @@ type User = {
 
 export interface PageShellProps {
   children: React.ReactNode;
+  /** Links do menu. */
+  links?: Array<MenuLink>;
+  /** Exibe login simulado no menu. */
+  auth?: boolean;
 }
 
 /**
- * Estrutura comum das páginas: navbar `Classic` com login simulado + conteúdo.
+ * Estrutura comum das páginas: navbar `Classic` + conteúdo.
  */
-export const PageShell = ({ children }: PageShellProps) => {
+export const PageShell = ({ children, links, auth = true }: PageShellProps) => {
   const [user, setUser] = React.useState<User>();
 
   return (
     <div className="min-h-screen bg-base-100 text-base-content">
       <Classic
+        links={links}
+        auth={auth}
         user={user}
         onLogin={() => setUser({ name: 'Jane Doe' })}
         onLogout={() => setUser(undefined)}

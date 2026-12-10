@@ -1,9 +1,9 @@
 import React from 'react';
 
-import { PageShell } from '../PageShell';
+import { BlogShell } from './BlogShell';
 
 export const BlogPost = () => (
-  <PageShell>
+  <BlogShell>
     <article>
       <header className="mx-auto max-w-screen-xl px-4 pt-16 text-center">
         <p className="opacity-60">2022-04-04</p>
@@ -22,5 +22,5 @@ export const BlogPost = () => (
         </p>
       </div>
     </article>
-  </PageShell>
+  </BlogShell>
 );
