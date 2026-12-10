@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { within, userEvent, expect } from '@storybook/test';
 
 import { AnnouncementTopFixed } from './AnnouncementTopFixed';
 
@@ -22,5 +21,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     text: 'deseja me contratar?',
+    link: '#',
+    linkText: 'Entre em contato',
   }
 };

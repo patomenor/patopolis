@@ -6,7 +6,7 @@ import {
   SiTailwindcss,
   SiReact,
   SiJavascript,
-  SiCss3,
+  SiCss,
 } from "react-icons/si";
 
 
@@ -46,7 +46,7 @@ export const SidebarIcon = () => {
         <SiFramer />
       </NavItem>
       <NavItem selected={selected === 4} id={4} setSelected={setSelected}>
-        <SiCss3 />
+        <SiCss />
       </NavItem>
     </nav>
   );
@@ -58,7 +58,7 @@ const NavItem = ({
   id,
   setSelected,
 }: {
-  children: JSX.Element;
+  children: React.JSX.Element;
   selected: boolean;
   id: number;
   setSelected: Dispatch<SetStateAction<number>>;

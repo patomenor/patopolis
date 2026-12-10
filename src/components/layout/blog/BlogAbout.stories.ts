@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { within, userEvent, expect } from '@storybook/test';
 
-import { BlogPost } from './BlogPost';
+import { BlogAbout } from './BlogAbout';
 
 const meta = {
-  title: 'Layout/Blog/Post',
-  component: BlogPost,
+  title: 'Layout/Blog/About',
+  component: BlogAbout,
   parameters: {
     // More on how to position stories at: https://storybook.js.org/docs/configure/story-layout
     layout: 'fullscreen',
   },
-} satisfies Meta<typeof BlogPost>;
+} satisfies Meta<typeof BlogAbout>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

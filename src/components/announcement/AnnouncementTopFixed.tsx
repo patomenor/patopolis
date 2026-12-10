@@ -34,7 +34,7 @@ export const AnnouncementTopFixed = ({
     <div className={classNames}>
       <p className="text-center text-sm font-medium">
         {text}&nbsp;
-        <a href="#" className="inline-block underline">Check out this new course!</a>
+        <a href={link} className="inline-block underline">{linkText}</a>
       </p>
     </div>
   );

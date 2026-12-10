@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { within, userEvent, expect } from '@storybook/test';
 
 import { TypographDivider } from './TypographDivider';
 
@@ -15,8 +14,16 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  args: {
+    text: 'or',
+  },
+};
 
 export const NoText: Story = {};
 
-export const WithText: Story = {};
+export const WithText: Story = {
+  args: {
+    text: 'ou continue com',
+  },
+};

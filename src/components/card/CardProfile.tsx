@@ -15,37 +15,50 @@ type FooterLinks = {
 
 interface CardProfileProps {
   /**
-   * Is this the principal call to action on the page?
+   * Separador entre os links do rodapé
    */
   separator?: string;
   /**
-   * What background color to use
+   * Ofusca e-mails (troca "@" por " [at] " e "." por " [dot] ") no texto exibido
    */
   maskEmail?: boolean;
   /**
-   * Profile contents
+   * URL da imagem de perfil
    */
   img: string;
   /**
-   * Profile contents
+   * Arredondamento da imagem
    */
   imgRadius: Radius;
   /**
-   * Profile contents
+   * Texto de apresentação
    */
   bio: string;
   /**
-   * Profile contents
+   * Links do rodapé
    */
   footerLinks: Array<FooterLinks>;
   /**
-   * Profile contents
+   * Seções de links (e-mail, git, redes sociais...)
    */
   links: Array<Links>;
 }
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const toHref = (value: string) => {
+  if (EMAIL_RE.test(value)) return `mailto:${value}`;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(value)) return value;
+  return `https://${value}`;
+};
+
+const toLabel = (value: string, maskEmail: boolean) =>
+  maskEmail && EMAIL_RE.test(value)
+    ? value.replace('@', ' [at] ').replace(/\./g, ' [dot] ')
+    : value;
+
 /**
- * Primary UI component for user interaction
+ * Cartão de perfil com bio, seções de links e rodapé
  */
 export const CardProfile = ({
   separator = ' • ',
@@ -55,38 +68,40 @@ export const CardProfile = ({
   bio,
   links,
   footerLinks,
-  ...props
 }: CardProfileProps) => {
 
   const imgClassNames = ['inline-block', 'h-40', imgRadius].join(' ');
   const parsedLinks = links.map((item: Links) => {
 
-    const sectionItems = item.items.map((url: string) => {
+    const sectionItems = item.items.map((value: string) => {
       return (
-        <li>
-          <a href={url} className="text-sky-600">
-            {url}
+        <li key={value}>
+          <a href={toHref(value)} className="text-sky-600">
+            {toLabel(value, maskEmail)}
           </a>
         </li>
       )
     });
 
     return (
-      <div className="px-4 py-2 sm:grid">
+      <div key={item.section} className="px-4 py-2 sm:grid">
         <dt className="text-sm font-bold leading-6 text-gray-900">{item.section}</dt>
         <dd className="text-sm leading-6 text-gray-700 sm:mt-0">
           <ul className="list-none">
             {sectionItems}
           </ul>
         </dd>
-      </div >
+      </div>
     )
 
   });
 
-  const parsedfooterLinks = footerLinks.map((item: FooterLinks) => {
-    return <a href={item.url} className="underline text-gray-400">{item.name}</a>
-  }).reduce((prev, curr) => [prev, separator, curr]);
+  const parsedfooterLinks = footerLinks.map((item: FooterLinks, index: number) => (
+    <React.Fragment key={item.url}>
+      {index > 0 && separator}
+      <a href={item.url} className="underline text-gray-400">{item.name}</a>
+    </React.Fragment>
+  ));
 
   return (
     <div className="container mx-auto">
