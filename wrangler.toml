@@ -1,11 +1,10 @@
 # Cloudflare Workers (static assets): serve o build do Storybook do UI kit.
 # Deploy: bun run deploy
-name = "patopolis"
+#
+# Custom domain (patopolis.patomenor.net), secrets e demais recursos
+# são gerenciados pelo Terraform, não por este arquivo.
+name = "patopolis-patomenor-net"
 compatibility_date = "2026-12-01"
-
-routes = [
-  { pattern = "patopolis.patomenor.net", custom_domain = true }
-]
 
 # Só assets estáticos, sem script de Worker.
 [assets]
