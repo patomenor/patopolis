@@ -1,8 +1,7 @@
-import React, { Dispatch, SetStateAction, useState } from "react";
-import { IconType } from "react-icons";
+import React, { useState } from 'react';
+import type { IconType } from 'react-icons';
 import {
   FiBarChart,
-  FiChevronDown,
   FiChevronsRight,
   FiDollarSign,
   FiHome,
@@ -10,224 +9,100 @@ import {
   FiShoppingCart,
   FiTag,
   FiUsers,
-} from "react-icons/fi";
-import { motion } from "motion/react";
+} from 'react-icons/fi';
 
+import { cx } from '../types';
 
-export const SidebarCollapsable = () => {
-  const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState("Dashboard");
-
-  return (
-    <motion.nav
-      layout
-      className="sticky top-0 h-screen shrink-0 border-r border-slate-300 bg-white p-2"
-      style={{
-        width: open ? "225px" : "fit-content",
-      }}
-    >
-      <TitleSection open={open} />
-
-      <div className="space-y-1">
-        <Option
-          Icon={FiHome}
-          title="Dashboard"
-          selected={selected}
-          setSelected={setSelected}
-          open={open}
-        />
-        <Option
-          Icon={FiDollarSign}
-          title="Sales"
-          selected={selected}
-          setSelected={setSelected}
-          open={open}
-          notifs={3}
-        />
-        <Option
-          Icon={FiMonitor}
-          title="View Site"
-          selected={selected}
-          setSelected={setSelected}
-          open={open}
-        />
-        <Option
-          Icon={FiShoppingCart}
-          title="Products"
-          selected={selected}
-          setSelected={setSelected}
-          open={open}
-        />
-        <Option
-          Icon={FiTag}
-          title="Tags"
-          selected={selected}
-          setSelected={setSelected}
-          open={open}
-        />
-        <Option
-          Icon={FiBarChart}
-          title="Analytics"
-          selected={selected}
-          setSelected={setSelected}
-          open={open}
-        />
-        <Option
-          Icon={FiUsers}
-          title="Members"
-          selected={selected}
-          setSelected={setSelected}
-          open={open}
-        />
-      </div>
-
-      <ToggleClose open={open} setOpen={setOpen} />
-    </motion.nav>
-  );
-};
-
-const Option = ({
-  Icon,
-  title,
-  selected,
-  setSelected,
-  open,
-  notifs,
-}: {
-  Icon: IconType;
+export type SidebarItem = {
   title: string;
-  selected: string;
-  setSelected: Dispatch<SetStateAction<string>>;
-  open: boolean;
+  icon: IconType;
+  /** Contador exibido ao lado do item. */
   notifs?: number;
-}) => {
-  return (
-    <motion.button
-      layout
-      onClick={() => setSelected(title)}
-      className={`relative flex h-10 w-full items-center rounded-md transition-colors ${selected === title ? "bg-indigo-100 text-indigo-800" : "text-slate-500 hover:bg-slate-100"}`}
-    >
-      <motion.div
-        layout
-        className="grid h-full w-10 place-content-center text-lg"
-      >
-        <Icon />
-      </motion.div>
-      {open && (
-        <motion.span
-          layout
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.125 }}
-          className="text-xs font-medium"
-        >
-          {title}
-        </motion.span>
-      )}
-
-      {notifs && open && (
-        <motion.span
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{
-            opacity: 1,
-            scale: 1,
-          }}
-          style={{ y: "-50%" }}
-          transition={{ delay: 0.5 }}
-          className="absolute right-2 top-1/2 size-4 rounded bg-indigo-500 text-xs text-white"
-        >
-          {notifs}
-        </motion.span>
-      )}
-    </motion.button>
-  );
 };
 
-const TitleSection = ({ open }: { open: boolean }) => {
+export interface SidebarCollapsableProps {
+  /** Título exibido no topo quando aberta. */
+  title?: string;
+  /** Subtítulo exibido no topo quando aberta. */
+  subtitle?: string;
+  items?: Array<SidebarItem>;
+  /** Começa aberta. */
+  defaultOpen?: boolean;
+  onSelect?: (title: string) => void;
+}
+
+const DEFAULT_ITEMS: Array<SidebarItem> = [
+  { title: 'Dashboard', icon: FiHome },
+  { title: 'Sales', icon: FiDollarSign, notifs: 3 },
+  { title: 'View Site', icon: FiMonitor },
+  { title: 'Products', icon: FiShoppingCart },
+  { title: 'Tags', icon: FiTag },
+  { title: 'Analytics', icon: FiBarChart },
+  { title: 'Members', icon: FiUsers },
+];
+
+/**
+ * Sidebar recolhível baseada no `menu` do daisyUI.
+ */
+export const SidebarCollapsable = ({
+  title = 'Patopolis',
+  subtitle = 'Pro Plan',
+  items = DEFAULT_ITEMS,
+  defaultOpen = false,
+  onSelect,
+}: SidebarCollapsableProps) => {
+  const [open, setOpen] = useState(defaultOpen);
+  const [selected, setSelected] = useState(items[0]?.title);
+
   return (
-    <div className="mb-3 border-b border-slate-300 pb-3">
-      <div className="flex cursor-pointer items-center justify-between rounded-md transition-colors hover:bg-slate-100">
-        <div className="flex items-center gap-2">
-          <Logo />
-          {open && (
-            <motion.div
-              layout
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.125 }}
-            >
-              <span className="block text-xs font-semibold">TomIsLoading</span>
-              <span className="block text-xs text-slate-500">Pro Plan</span>
-            </motion.div>
-          )}
+    <nav
+      className={cx(
+        'sticky top-0 flex h-screen shrink-0 flex-col border-r border-base-300 bg-base-100 transition-[width] duration-200',
+        open ? 'w-56' : 'w-16',
+      )}
+    >
+      <div className="flex items-center gap-2 border-b border-base-300 p-3">
+        <div className="grid size-10 shrink-0 place-content-center rounded-box bg-primary font-bold text-primary-content">
+          {title.charAt(0)}
         </div>
-        {open && <FiChevronDown className="mr-2" />}
-      </div>
-    </div>
-  );
-};
-
-const Logo = () => {
-  // Temp logo from https://logoipsum.com/
-  return (
-    <motion.div
-      layout
-      className="grid size-10 shrink-0 place-content-center rounded-md bg-indigo-600"
-    >
-      <svg
-        width="24"
-        viewBox="0 0 50 39"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="fill-slate-50"
-      >
-        <path
-          d="M16.4992 2H37.5808L22.0816 24.9729H1L16.4992 2Z"
-          stopColor="#000000"
-        ></path>
-        <path
-          d="M17.4224 27.102L11.4192 36H33.5008L49 13.0271H32.7024L23.2064 27.102H17.4224Z"
-          stopColor="#000000"
-        ></path>
-      </svg>
-    </motion.div>
-  );
-};
-
-const ToggleClose = ({
-  open,
-  setOpen,
-}: {
-  open: boolean;
-  setOpen: Dispatch<SetStateAction<boolean>>;
-}) => {
-  return (
-    <motion.button
-      layout
-      onClick={() => setOpen((pv) => !pv)}
-      className="absolute bottom-0 left-0 right-0 border-t border-slate-300 transition-colors hover:bg-slate-100"
-    >
-      <div className="flex items-center p-2">
-        <motion.div
-          layout
-          className="grid size-10 place-content-center text-lg"
-        >
-          <FiChevronsRight
-            className={`transition-transform ${open && "rotate-180"}`}
-          />
-        </motion.div>
         {open && (
-          <motion.span
-            layout
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.125 }}
-            className="text-xs font-medium"
-          >
-            {/*Hide*/}
-          </motion.span>
+          <div className="overflow-hidden whitespace-nowrap">
+            <span className="block text-xs font-semibold">{title}</span>
+            <span className="block text-xs opacity-60">{subtitle}</span>
+          </div>
         )}
       </div>
-    </motion.button>
+
+      <ul className="menu w-full flex-1 flex-nowrap gap-1 p-2">
+        {items.map(({ title: itemTitle, icon: Icon, notifs }) => (
+          <li key={itemTitle}>
+            <button
+              type="button"
+              aria-label={itemTitle}
+              className={cx('flex h-10 items-center', selected === itemTitle && 'menu-active', !open && 'tooltip tooltip-right')}
+              data-tip={open ? undefined : itemTitle}
+              onClick={() => {
+                setSelected(itemTitle);
+                onSelect?.(itemTitle);
+              }}
+            >
+              <Icon className="size-5 shrink-0" />
+              {open && <span className="flex-1 truncate text-left text-xs font-medium">{itemTitle}</span>}
+              {open && notifs ? <span className="badge badge-primary badge-sm">{notifs}</span> : null}
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <button
+        type="button"
+        aria-label={open ? 'Recolher' : 'Expandir'}
+        aria-expanded={open}
+        className="btn btn-ghost rounded-none border-t border-base-300"
+        onClick={() => setOpen((v) => !v)}
+      >
+        <FiChevronsRight className={cx('size-5 transition-transform', open && 'rotate-180')} />
+      </button>
+    </nav>
   );
 };

@@ -1,7 +1,12 @@
 import React from 'react';
 
+import { cx } from '../types';
 
-type Radius = 'rounded-none' | 'rounded-sm' | 'rounded' | 'rounded-md' | 'rounded-lg' | 'rounded-full';
+const RADIUS = {
+  none: 'rounded-none',
+  box: 'rounded-box',
+  full: 'rounded-full',
+} as const;
 
 type Links = {
   section: string;
@@ -29,7 +34,7 @@ export interface CardProfileProps {
   /**
    * Arredondamento da imagem
    */
-  imgRadius: Radius;
+  imgRadius?: keyof typeof RADIUS;
   /**
    * Texto de apresentação
    */
@@ -64,64 +69,49 @@ export const CardProfile = ({
   separator = ' • ',
   maskEmail = true,
   img = 'https://placehold.co/200x92',
-  imgRadius = 'rounded-none',
+  imgRadius = 'none',
   bio,
   links,
   footerLinks,
 }: CardProfileProps) => {
 
-  const imgClassNames = ['inline-block', 'h-40', imgRadius].join(' ');
+  const imgClassNames = cx('inline-block h-40', RADIUS[imgRadius]);
   const parsedLinks = links.map((item: Links) => {
 
-    const sectionItems = item.items.map((value: string) => {
-      return (
-        <li key={value}>
-          <a href={toHref(value)} className="text-sky-600">
-            {toLabel(value, maskEmail)}
-          </a>
-        </li>
-      )
-    });
+    const sectionItems = item.items.map((value: string) => (
+      <li key={value}>
+        <a href={toHref(value)} className="link link-primary link-hover">
+          {toLabel(value, maskEmail)}
+        </a>
+      </li>
+    ));
 
     return (
-      <div key={item.section} className="px-4 py-2 sm:grid">
-        <dt className="text-sm font-bold leading-6 text-gray-900">{item.section}</dt>
-        <dd className="text-sm leading-6 text-gray-700 sm:mt-0">
-          <ul className="list-none">
-            {sectionItems}
-          </ul>
+      <div key={item.section} className="py-2">
+        <dt className="text-sm font-bold">{item.section}</dt>
+        <dd className="text-sm">
+          <ul>{sectionItems}</ul>
         </dd>
       </div>
-    )
-
+    );
   });
 
   const parsedfooterLinks = footerLinks.map((item: FooterLinks, index: number) => (
     <React.Fragment key={item.url}>
       {index > 0 && separator}
-      <a href={item.url} className="underline text-gray-400">{item.name}</a>
+      <a href={item.url} className="link">{item.name}</a>
     </React.Fragment>
   ));
 
   return (
-    <div className="container mx-auto">
-      <div className='columns-1 max-w-64'>
-        <div className="px-4 sm:px-0">
-          <div className="text-center">
-            <img className={imgClassNames} src={img} alt="" />
-          </div>
-          <p className="mt-4 max-w-200 text-sm leading-6 text-gray-700">{bio}</p>
-        </div>
-        <div className="mt-2 border-t border-gray-100">
-          <dl className="divide-y divide-gray-100">
-
-            {parsedLinks}
-
-            <div className="px-4 py-2 sm:gap-4 text-center text-gray-500">
-              {parsedfooterLinks}
-            </div>
-          </dl>
-        </div>
+    <div className="card w-72 bg-base-100 shadow">
+      <figure className="px-4 pt-4">
+        <img className={imgClassNames} src={img} alt="" />
+      </figure>
+      <div className="card-body p-4">
+        <p className="text-sm">{bio}</p>
+        <dl className="divide-y divide-base-300 border-t border-base-300">{parsedLinks}</dl>
+        <div className="text-center text-sm text-base-content/60">{parsedfooterLinks}</div>
       </div>
     </div>
   );

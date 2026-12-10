@@ -1,54 +1,21 @@
-import postcss from 'postcss';
-// import * as tailwindcss from '../tailwind.config';
-
-import type { StorybookConfig } from "@storybook/react-webpack5";
+import type { StorybookConfig } from '@storybook/react-vite';
+import tailwindcss from '@tailwindcss/vite';
 
 const config: StorybookConfig = {
-  stories: [
-    "../src/**/*.mdx",
-    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
-  ],
+  stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
   addons: [
-    "@storybook/addon-webpack5-compiler-swc",
-    "@storybook/addon-onboarding",
-    "@storybook/addon-links",
-    "@storybook/addon-essentials",
-    "@storybook/addon-interactions",
-    "@storybook/addon-styling-webpack",
-    {
-      name: '@storybook/addon-postcss',
-      options: {
-        postcssLoaderOptions: {
-          implementation: postcss,
-          postcssOptions: {
-            plugins: {
-              tailwindcss: {
-                content: ["./src/components/**/*.{ts,tsx}"],
-                theme: {
-                  extend: {},
-                },
-                plugins: [],
-                safelist: [
-                  {
-                    pattern: /bg-+/,
-                  },
-                  {
-                    pattern: /text-+/,
-                  },
-                ],
-              },
-              autoprefixer: {
-                // autoprefixer options
-              },
-            },
-          },
-        },
-      },
-    }
+    '@storybook/addon-essentials',
+    '@storybook/addon-interactions',
+    '@storybook/addon-links',
+    '@storybook/addon-themes',
   ],
   framework: {
-    name: "@storybook/react-webpack5",
+    name: '@storybook/react-vite',
     options: {},
+  },
+  viteFinal: async (config) => {
+    config.plugins = [...(config.plugins ?? []), tailwindcss()];
+    return config;
   },
 };
 

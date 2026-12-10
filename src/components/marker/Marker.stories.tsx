@@ -7,38 +7,20 @@ import { Marker } from './Marker';
 const meta = {
   title: 'Components/Marker/Marker',
   component: Marker,
-  parameters: {
-    // Optional parameter to center the component in the Canvas. More info: https://storybook.js.org/docs/configure/story-layout
-    layout: 'centered',
-  },
-  // This component will have an automatically generated Autodocs entry: https://storybook.js.org/docs/writing-docs/autodocs
+  parameters: { layout: 'centered' },
   tags: ['autodocs'],
-  // More on argTypes: https://storybook.js.org/docs/api/argtypes
-  argTypes: {},
+  args: { text: 'awesomeMarker' },
 } satisfies Meta<typeof Marker>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const NoIcon: Story = {
-  args: {
-    text: 'awesomeMaker',
-    radius: 'rounded-sm',
-    colorWeight: '100',
-    colorName: 'gray',
-    backgroundColorWeight: '800',
-    backgroundColorName: 'gray',
-  }
-};
+export const NoIcon: Story = {};
 
 export const WithIcon: Story = {
-  args: {
-    text: 'awesomeMaker',
-    icon: <FaTag />,
-    radius: 'rounded-sm',
-    colorWeight: '100',
-    colorName: 'gray',
-    backgroundColorWeight: '800',
-    backgroundColorName: 'gray',
-  }
+  args: { icon: <FaTag />, color: 'primary' },
+};
+
+export const Outline: Story = {
+  args: { color: 'accent', variant: 'outline' },
 };

@@ -1,43 +1,34 @@
 import React from 'react';
 
+import { cx, type Color } from '../types';
 
-type Colours = 'slate' | 'gray' | 'zinc' | 'neutral' | 'stone' | 'red' | 'orange' | 'amber' | 'yellow' | 'lime' | 'green' | 'emerald' | 'teal' | 'cyan' | 'sky' | 'blue' | 'indigo' | 'violet' | 'purple' | 'fuchsia' | 'pink' | 'rose';
-type Weights = '50' | '100' | '200' | '300' | '400' | '500' | '600' | '700' | '800' | '900' | '950';
-
+const COLORS: Record<Color, string> = {
+  neutral: 'bg-neutral text-neutral-content',
+  primary: 'bg-primary text-primary-content',
+  secondary: 'bg-secondary text-secondary-content',
+  accent: 'bg-accent text-accent-content',
+  info: 'bg-info text-info-content',
+  success: 'bg-success text-success-content',
+  warning: 'bg-warning text-warning-content',
+  error: 'bg-error text-error-content',
+};
 
 export interface AnnouncementTopFixedProps {
   text: string;
   link: string;
   linkText: string;
-  colorWeight?: Weights;
-  colorName?: Colours;
-  backgroundColorWeight?: Weights;
-  backgroundColorName?: Colours;
+  /** Cor do tema daisyUI. */
+  color?: Color;
 }
 
-export const AnnouncementTopFixed = ({
-  text,
-  link,
-  linkText,
-  colorWeight = '300',
-  colorName = 'gray',
-  backgroundColorWeight = '900',
-  backgroundColorName = 'gray',
-  ...props
-}: AnnouncementTopFixedProps) => {
-
-  const textColor = `text-${colorName}-${colorWeight}`;
-  const bgColor = `bg-${backgroundColorName}-${backgroundColorWeight}`;
-  const classNames = ['px-4', 'py-3', bgColor, textColor].join(' ');
-
-  return (
-    <div className={classNames}>
-      <p className="text-center text-sm font-medium">
-        {text}&nbsp;
-        <a href={link} className="inline-block underline">{linkText}</a>
-      </p>
-    </div>
-  );
-};
-
-// hyperui
+/**
+ * Faixa de aviso no topo da página.
+ */
+export const AnnouncementTopFixed = ({ text, link, linkText, color = 'neutral' }: AnnouncementTopFixedProps) => (
+  <div className={cx('px-4 py-3 text-center text-sm font-medium', COLORS[color])}>
+    {text}{' '}
+    <a href={link} className="link">
+      {linkText}
+    </a>
+  </div>
+);
