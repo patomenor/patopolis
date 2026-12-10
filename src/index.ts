@@ -32,6 +32,10 @@ export type { CardProfileProps } from './components/card/CardProfile';
 export { FeatureGrid } from './components/feature/FeatureGrid';
 export type { FeatureGridProps, FeatureItem } from './components/feature/FeatureGrid';
 
+// Footer
+export { Footer } from './components/footer/Footer';
+export type { FooterLink, FooterProps, FooterSocial } from './components/footer/Footer';
+
 // Form
 export { Button } from './components/form/Button';
 export { buttonClassName } from './components/form/Button';

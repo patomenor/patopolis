@@ -8,9 +8,16 @@ const BLOG_LINKS = [
   { label: 'RSS', href: '/feed' },
 ];
 
+const BLOG_FOOTER = {
+  socials: [
+    { icon: 'github' as const, href: 'https://github.com/username', label: 'GitHub' },
+    { icon: 'mastodon' as const, href: 'https://mastodon.social/@username', label: 'Mastodon' },
+  ],
+};
+
 /** Estrutura das páginas do blog: menu único, sem login. */
 export const BlogShell = ({ children }: { children: React.ReactNode }) => (
-  <PageShell links={BLOG_LINKS} auth={false}>
+  <PageShell links={BLOG_LINKS} auth={false} footer={BLOG_FOOTER}>
     {children}
   </PageShell>
 );
