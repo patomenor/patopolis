@@ -46,28 +46,29 @@ export const Footer = ({
   contained = false,
   borderless = false,
 }: FooterProps) => (
-  <footer className={cx('bg-base-100 text-base-content', contained ? 'px-4' : !borderless && FOOTER_LINE)}>
-    <div
-      className={cx(
-        'mx-auto flex flex-col items-center gap-4 py-6 text-sm',
-        FOOTER_WIDTHS[width],
-        contained ? !borderless && FOOTER_LINE : 'px-4',
-        !center && 'sm:flex-row sm:justify-between',
-      )}
-    >
-      <FooterCopyright year={year} brand={brand} />
+  <footer className={cx('bg-base-100 text-base-content', !contained && !borderless && FOOTER_LINE)}>
+    <div className={cx('mx-auto px-4', FOOTER_WIDTHS[width])}>
+      <div
+        className={cx(
+          'flex flex-col items-center gap-4 py-6 text-sm',
+          contained && !borderless && FOOTER_LINE,
+          !center && 'sm:flex-row sm:justify-between',
+        )}
+      >
+        <FooterCopyright year={year} brand={brand} />
 
-      {links && links.length > 0 && (
-        <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-          {links.map((link) => (
-            <a key={link.href} href={link.href} className="link link-hover opacity-80">
-              {link.label}
-            </a>
-          ))}
-        </nav>
-      )}
+        {links && links.length > 0 && (
+          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            {links.map((link) => (
+              <a key={link.href} href={link.href} className="link link-hover opacity-80">
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        )}
 
-      <FooterSocials socials={socials} />
+        <FooterSocials socials={socials} />
+      </div>
     </div>
   </footer>
 );

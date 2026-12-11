@@ -10,7 +10,7 @@ const BLOG_SOCIALS = [
 
 /** Estrutura das páginas do blog: sem menu, só conteúdo e rodapé. */
 export const BlogShell = ({ children }: { children: React.ReactNode }) => (
-  <PageShell menu={false} footer={<Footer socials={BLOG_SOCIALS} width="md" />}>
+  <PageShell menu={false} footer={<Footer socials={BLOG_SOCIALS} width="md" contained borderless />}>
     {children}
   </PageShell>
 );

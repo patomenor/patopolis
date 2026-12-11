@@ -56,12 +56,10 @@ export const FooterColumns = ({
   contained = false,
   borderless = false,
 }: FooterColumnsProps) => {
-  const padding = contained ? undefined : 'px-4';
-
   return (
-    <footer className={cx('bg-base-200 text-base-content', contained ? 'px-4' : !borderless && FOOTER_LINE)}>
-      <div className={cx('mx-auto', FOOTER_WIDTHS[width], contained && !borderless && FOOTER_LINE)}>
-        <div className={cx('footer gap-10 py-10 sm:footer-horizontal', padding)}>
+    <footer className={cx('bg-base-200 text-base-content', !contained && !borderless && FOOTER_LINE)}>
+      <div className={cx('mx-auto px-4', FOOTER_WIDTHS[width])}>
+        <div className={cx('footer gap-10 py-10 sm:footer-horizontal', contained && !borderless && FOOTER_LINE)}>
           <aside className="max-w-xs">
             <a href="/" className="flex items-center gap-3">
               {logo}
@@ -84,16 +82,16 @@ export const FooterColumns = ({
       </div>
 
       <div className={cx(!contained && FOOTER_LINE)}>
-        <div
-          className={cx(
-            'mx-auto flex flex-col items-center gap-4 py-4 text-sm sm:flex-row sm:justify-between',
-            FOOTER_WIDTHS[width],
-            padding,
-            contained && FOOTER_LINE,
-          )}
-        >
-          <FooterCopyright year={year} brand={brand} />
-          <FooterSocials socials={socials} />
+        <div className={cx('mx-auto px-4', FOOTER_WIDTHS[width])}>
+          <div
+            className={cx(
+              'flex flex-col items-center gap-4 py-4 text-sm sm:flex-row sm:justify-between',
+              contained && FOOTER_LINE,
+            )}
+          >
+            <FooterCopyright year={year} brand={brand} />
+            <FooterSocials socials={socials} />
+          </div>
         </div>
       </div>
     </footer>
