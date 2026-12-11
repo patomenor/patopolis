@@ -39,6 +39,10 @@ export interface FooterColumnsProps {
   contained?: boolean;
   /** Remove a borda superior. */
   borderless?: boolean;
+  /** Conteúdo extra abaixo do slogan (ex.: `StatusIndicator`). */
+  aside?: React.ReactNode;
+  /** Fundo: suave (padrão) ou igual à página. */
+  background?: 'muted' | 'base';
 }
 
 /**
@@ -55,17 +59,26 @@ export const FooterColumns = ({
   width = 'xl',
   contained = false,
   borderless = false,
+  aside,
+  background = 'muted',
 }: FooterColumnsProps) => {
   return (
-    <footer className={cx('bg-base-200 text-base-content', !contained && !borderless && FOOTER_LINE)}>
+    <footer
+      className={cx(
+        background === 'muted' ? 'bg-base-200' : 'bg-base-100',
+        'text-base-content',
+        !contained && !borderless && FOOTER_LINE,
+      )}
+    >
       <div className={cx('mx-auto px-4', FOOTER_WIDTHS[width])}>
         <div className={cx('footer gap-10 py-10 sm:footer-horizontal', contained && !borderless && FOOTER_LINE)}>
           <aside className="max-w-xs">
             <a href="/" className="flex items-center gap-3">
               {logo}
-              <span className="text-xl font-bold">{brand}</span>
+              <span className="text-2xl font-semibold">{brand}</span>
             </a>
             {slogan && <p className="opacity-70">{slogan}</p>}
+            {aside && <div className="mt-6">{aside}</div>}
           </aside>
 
           {columns.map((column) => (

@@ -31,6 +31,10 @@ export interface FooterProps {
   contained?: boolean;
   /** Remove a borda superior. */
   borderless?: boolean;
+  /** Texto depois do copyright (ex.: versão do build). */
+  note?: React.ReactNode;
+  /** Conteúdo extra no fim da linha (ex.: `ThemeSwitcher`). */
+  extra?: React.ReactNode;
 }
 
 /**
@@ -45,6 +49,8 @@ export const Footer = ({
   width = 'xl',
   contained = false,
   borderless = false,
+  note,
+  extra,
 }: FooterProps) => (
   <footer className={cx('bg-base-100 text-base-content', !contained && !borderless && FOOTER_LINE)}>
     <div className={cx('mx-auto px-4', FOOTER_WIDTHS[width])}>
@@ -55,7 +61,10 @@ export const Footer = ({
           !center && 'sm:flex-row sm:justify-between',
         )}
       >
-        <FooterCopyright year={year} brand={brand} />
+        <div className="flex flex-wrap items-center gap-x-2">
+          <FooterCopyright year={year} brand={brand} />
+          {note && <span className="opacity-60">{note}</span>}
+        </div>
 
         {links && links.length > 0 && (
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
@@ -67,7 +76,12 @@ export const Footer = ({
           </nav>
         )}
 
-        <FooterSocials socials={socials} />
+        {(socials?.length || extra) && (
+          <div className="flex items-center gap-2">
+            <FooterSocials socials={socials} />
+            {extra}
+          </div>
+        )}
       </div>
     </div>
   </footer>

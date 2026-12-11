@@ -29,7 +29,7 @@ export const LinkSectionItem = ({
   className?: string;
 }) => (
   <div className={className}>
-    <dt className="text-sm font-bold">{item.section}</dt>
+    <dt className="text-sm font-medium">{item.section}</dt>
     <dd className="text-sm">
       <ul>
         {item.items.map((value) => (

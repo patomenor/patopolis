@@ -1,7 +1,7 @@
 {
   "name": "@patomenor/patopolis",
   "version": "0.1.0",
-  "description": "UI kit em React com daisyUI 5 e Tailwind CSS 4",
+  "description": "UI kit em React com daisyUI 5 e Tailwind CSS 4, no visual da pato menor",
   "keywords": [
     "react",
     "ui-kit",
@@ -29,7 +29,8 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./style.css": "./dist/style.css"
+    "./style.css": "./dist/style.css",
+    "./theme.css": "./dist/theme.css"
   },
   "files": [
     "dist"
@@ -43,18 +44,21 @@
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "build": "tsup && tailwindcss -i ./src/tailwind.css -o ./dist/style.css --minify",
+    "build": "tsup && tailwindcss -i ./src/tailwind.css -o ./dist/style.css --minify && node scripts/build-theme.mjs",
     "typecheck": "tsc --noEmit",
     "deploy": "storybook build && wrangler deploy",
     "preview": "storybook build && wrangler dev",
-    "prepublishOnly": "bun run typecheck && bun run build"
+    "prepublishOnly": "bun run typecheck && bun run build",
+    "prepare": "bun run build || npm run build"
   },
   "dependencies": {
+    "daisyui": "^5",
     "react-icons": "^5.5.0"
   },
   "peerDependencies": {
     "react": ">=18",
-    "react-dom": ">=18"
+    "react-dom": ">=18",
+    "tailwindcss": "^4"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20241022.0",
@@ -70,7 +74,6 @@
     "@tailwindcss/vite": "^4",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "daisyui": "^5",
     "react": "^18",
     "react-dom": "^18",
     "storybook": "8.6.19",
@@ -79,5 +82,10 @@
     "typescript": "^5.7.3",
     "vite": "^6",
     "wrangler": "^4"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
   }
 }

@@ -16,7 +16,7 @@ export interface TicketHeaderProps {
  */
 export const TicketHeader = ({ title, status, statusColor = 'neutral' }: TicketHeaderProps) => (
   <div className="flex flex-wrap items-center justify-between gap-2">
-    <h1 className="text-2xl font-bold">{title}</h1>
+    <h1 className="text-2xl font-medium tracking-tight">{title}</h1>
     {status && <Marker text={status} color={statusColor} />}
   </div>
 );

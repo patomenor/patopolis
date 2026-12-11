@@ -34,7 +34,7 @@ export const CardLinkColumns = ({
 }: CardLinkColumnsProps) => {
   const content = (
     <>
-      {title && <h2 className="mb-4 text-lg font-bold">{title}</h2>}
+      {title && <h2 className="mb-4 text-lg font-medium">{title}</h2>}
       <dl className={cx('grid grid-cols-1 gap-6', COLUMNS[columns])}>
         {sections.map((item) => (
           <LinkSectionItem key={item.section} item={item} maskEmail={maskEmail} />

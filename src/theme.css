@@ -1,0 +1,122 @@
+/*
+ * Tema do Patopolis.
+ *
+ * Cores, raios e tipografia seguem o site da pato menor (patomenor/site):
+ * paleta neutra do Tailwind, fonte Inter, cantos `rounded-md` e botões
+ * neutral-600 (claro) / neutral-400 (escuro).
+ *
+ * Use nos projetos que têm Tailwind 4:
+ *   @import "tailwindcss";
+ *   @import "@patomenor/patopolis/theme.css";
+ */
+
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+
+  /* fundo neutral-50, cartões neutral-500/10, bordas neutral-900/10, texto neutral-950 */
+  --color-base-100: #fafafa;
+  --color-base-200: #ececec;
+  --color-base-300: #e3e3e3;
+  --color-base-content: #0a0a0a;
+
+  /* botões: neutral-600 com texto branco */
+  --color-primary: #525252;
+  --color-primary-content: #ffffff;
+  --color-secondary: #404040;
+  --color-secondary-content: #ffffff;
+  --color-accent: #2563eb;
+  --color-accent-content: #ffffff;
+  --color-neutral: #171717;
+  --color-neutral-content: #fafafa;
+
+  --color-info: #3b82f6;
+  --color-info-content: #ffffff;
+  --color-success: #10b981;
+  --color-success-content: #022c22;
+  --color-warning: #f59e0b;
+  --color-warning-content: #451a03;
+  --color-error: #ef4444;
+  --color-error-content: #ffffff;
+
+  /* rounded-md em tudo */
+  --radius-selector: 0.375rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.375rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+
+  /* fundo neutral-950, cartões neutral-400/10, bordas neutral-300/10, texto neutral-200 */
+  --color-base-100: #0a0a0a;
+  --color-base-200: #191919;
+  --color-base-300: #262626;
+  --color-base-content: #e5e5e5;
+
+  /* botões: neutral-400 com texto neutral-950 */
+  --color-primary: #a1a1a1;
+  --color-primary-content: #0a0a0a;
+  --color-secondary: #d4d4d4;
+  --color-secondary-content: #0a0a0a;
+  --color-accent: #60a5fa;
+  --color-accent-content: #0a0a0a;
+  --color-neutral: #171717;
+  --color-neutral-content: #e5e5e5;
+
+  --color-info: #60a5fa;
+  --color-info-content: #0a0a0a;
+  --color-success: #34d399;
+  --color-success-content: #022c22;
+  --color-warning: #fbbf24;
+  --color-warning-content: #451a03;
+  --color-error: #f87171;
+  --color-error-content: #0a0a0a;
+
+  --radius-selector: 0.375rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.375rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Fonte do site. Carregue a Inter no projeto (ex.: @fontsource/inter 400 e 500). */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/*
+ * `dark:` acompanha o tema do daisyUI: vale com data-theme="dark" ou,
+ * sem tema fixado, quando o sistema prefere escuro.
+ */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-base-100 text-base-content font-sans antialiased;
+  }
+}

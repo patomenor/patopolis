@@ -38,7 +38,7 @@ export const Classic = ({
 }: ClassicProps) => (
   <header className="navbar bg-base-100 border-b border-base-300 px-4">
     <div className="flex-1">
-      <a href="/" className="text-xl font-bold">
+      <a href="/" className="text-xl font-semibold">
         {brand}
       </a>
     </div>

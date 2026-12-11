@@ -35,6 +35,58 @@ export const App = () => (
 
 O `style.css` já inclui o Tailwind e o daisyUI compilados, então o projeto não precisa ter Tailwind instalado.
 
+### Projetos com Tailwind 4 (Astro, Vite)
+
+Se o projeto já usa Tailwind 4, importe o tema em vez do `style.css`. Assim o Tailwind do projeto gera as classes dos componentes e as das próprias páginas num CSS só:
+
+```css
+@import "tailwindcss";
+@import "@patomenor/patopolis/theme.css";
+```
+
+O tema traz o daisyUI, as cores, os raios e a fonte (Inter) do site da pato menor, e a variante `dark:` ligada ao tema do daisyUI. Carregue a Inter no projeto (por exemplo `@fontsource/inter`, pesos 400, 500 e 600).
+
+### Layout e tipografia
+
+Espaçamento e tipografia seguem o site da pato menor e ficam disponíveis para as páginas:
+
+| Token | Uso |
+| --- | --- |
+| `CONTAINER` | `mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8` |
+| `SECTION` | `py-16 sm:py-20` |
+| `TEXT.display` / `TEXT.heading` / `TEXT.title` | títulos h1, h2 e h3 (`font-medium tracking-tight`) |
+| `TEXT.lead` / `TEXT.body` / `TEXT.muted` | textos de apoio em `base-content/70` |
+| `ACTION` | botão principal no tamanho do site |
+
+`Section` e `Container` aplicam esses espaçamentos.
+
+### Tema claro/escuro sem hidratação
+
+`ThemeToggle` e `ThemeSwitcher` funcionam em páginas renderizadas no servidor. Coloque o script do tema no `<head>`:
+
+```astro
+---
+import { THEME_SCRIPT } from '@patomenor/patopolis';
+---
+<script is:inline set:html={THEME_SCRIPT} />
+```
+
+### Layouts
+
+- `SiteShell`: cabeçalho (`SiteHeader`), conteúdo e rodapé em colunas, usado pelo site.
+- `StatusShell`: página de status (`StatusOverall`, `StatusServices`, `IncidentHistory`).
+- `BlogShell`: blog com menu enxuto, coluna de leitura e rodapé.
+
+Em Astro, o `<html>`/`<head>` ficam no layout `.astro` e o shell vai no `<body>`, com `<slot />` dentro. Componentes interativos (`TechSection`, `TechGrid`) precisam de `client:visible`; o resto funciona sem JavaScript.
+
+### Instalação direto do GitHub
+
+Enquanto o pacote não está no npm, instale pelo repositório (o script `prepare` faz o build):
+
+```bash
+npm install github:patomenor/patopolis
+```
+
 ### Temas
 
 Os componentes seguem o tema do daisyUI. Há tema claro (padrão) e escuro (aplicado automaticamente quando o sistema prefere escuro). Para fixar um tema:
