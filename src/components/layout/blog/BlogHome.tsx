@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { BannerHero } from '../../banner/BannerHero';
+import { CardLinkColumns } from '../../card/CardLinkColumns';
 import { Tag } from '../../marker/Tag';
 import { BlogShell } from './BlogShell';
 
@@ -10,9 +11,18 @@ const POSTS = [
   { date: '2022-02-01', title: 'Deploying Storybook to Cloudflare Workers', tags: ['cloudflare', 'devops'] },
 ];
 
+const LINKS = [
+  { section: 'email', items: ['awesome@example.com'] },
+  { section: 'git', items: ['github.com/username', 'codeberg.org/username'] },
+  { section: 'mastodon', items: ['mastodon.social/@username'] },
+];
+
 export const BlogHome = () => (
   <BlogShell>
     <BannerHero title="Blog" description="Notas sobre desenvolvimento, design e infraestrutura." />
+    <div className="mx-auto mb-8 max-w-screen-md px-4">
+      <CardLinkColumns sections={LINKS} card={false} />
+    </div>
     <div className="mx-auto max-w-screen-md space-y-4 px-4 pb-16">
       {POSTS.map((post) => (
         <article key={post.title} className="card bg-base-200">
