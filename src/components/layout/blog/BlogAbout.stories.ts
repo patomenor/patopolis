@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { BlogAbout } from './BlogAbout';
 
 const meta = {
-  title: 'Layout/Blog/About',
+  title: 'Layouts/Blog/About',
   component: BlogAbout,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof BlogAbout>;

@@ -4,7 +4,7 @@ import { within, userEvent, expect } from '@storybook/test';
 import { SupportTicketView } from './SupportTicketView';
 
 const meta = {
-  title: 'Layout/Support/TicketView',
+  title: 'Layouts/Support/TicketView',
   component: SupportTicketView,
   parameters: {
     // More on how to position stories at: https://storybook.js.org/docs/configure/story-layout

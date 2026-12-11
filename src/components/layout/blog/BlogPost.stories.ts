@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { BlogPost } from './BlogPost';
 
 const meta = {
-  title: 'Layout/Blog/Post',
+  title: 'Layouts/Blog/Post',
   component: BlogPost,
   parameters: { layout: 'fullscreen' },
   tags: ['autodocs'],

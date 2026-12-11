@@ -4,7 +4,7 @@ import { within, userEvent, expect } from '@storybook/test';
 import { SupportTicketAuth } from './SupportTicketAuth';
 
 const meta = {
-  title: 'Layout/Support/AuthTicket',
+  title: 'Layouts/Support/AuthTicket',
   component: SupportTicketAuth,
   parameters: {
     // More on how to position stories at: https://storybook.js.org/docs/configure/story-layout
