@@ -1,48 +1,72 @@
 import React from 'react';
-import './button.css';
 
-interface ButtonProps {
-  /**
-   * Is this the principal call to action on the page?
-   */
-  primary?: boolean;
-  /**
-   * What background color to use
-   */
-  backgroundColor?: string;
-  /**
-   * How large should the button be?
-   */
-  size?: 'small' | 'medium' | 'large';
-  /**
-   * Button contents
-   */
-  label: string;
-  /**
-   * Optional click handler
-   */
-  onClick?: () => void;
+import { cx, type Color, type Size } from '../types';
+
+const COLORS: Record<Color, string> = {
+  neutral: 'btn-neutral',
+  primary: 'btn-primary',
+  secondary: 'btn-secondary',
+  accent: 'btn-accent',
+  info: 'btn-info',
+  success: 'btn-success',
+  warning: 'btn-warning',
+  error: 'btn-error',
+};
+
+const VARIANTS = {
+  solid: '',
+  soft: 'btn-soft',
+  outline: 'btn-outline',
+  dash: 'btn-dash',
+  ghost: 'btn-ghost',
+  link: 'btn-link',
+} as const;
+
+const SIZES: Record<Size, string> = {
+  xs: 'btn-xs',
+  sm: 'btn-sm',
+  md: '',
+  lg: 'btn-lg',
+  xl: 'btn-xl',
+};
+
+export type ButtonVariant = keyof typeof VARIANTS;
+
+export interface ButtonStyleProps {
+  /** Cor do tema daisyUI. Sem cor, usa o estilo padrão do `btn`. */
+  color?: Color;
+  /** Estilo visual. */
+  variant?: ButtonVariant;
+  /** Tamanho. */
+  size?: Size;
+  /** Ocupa toda a largura disponível. */
+  block?: boolean;
+}
+
+/** Classes do `btn` do daisyUI; útil para estilizar links como botões. */
+export const buttonClassName = ({ color, variant = 'solid', size = 'md', block = false }: ButtonStyleProps = {}) =>
+  cx('btn', color && COLORS[color], VARIANTS[variant], SIZES[size], block && 'btn-block');
+
+export interface ButtonProps extends ButtonStyleProps, Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'color'> {
+  /** Texto do botão (ou use `children`). */
+  label?: React.ReactNode;
 }
 
 /**
- * Primary UI component for user interaction
+ * Botão baseado no `btn` do daisyUI.
  */
 export const Button = ({
-  primary = false,
-  size = 'medium',
-  backgroundColor,
   label,
+  children,
+  color,
+  variant,
+  size,
+  block,
+  type = 'button',
+  className,
   ...props
-}: ButtonProps) => {
-  const mode = primary ? 'storybook-button--primary' : 'storybook-button--secondary';
-  return (
-    <button
-      type="button"
-      className={['storybook-button', `storybook-button--${size}`, mode].join(' ')}
-      style={{ backgroundColor }}
-      {...props}
-    >
-      {label}
-    </button>
-  );
-};
+}: ButtonProps) => (
+  <button type={type} className={cx(buttonClassName({ color, variant, size, block }), className)} {...props}>
+    {children ?? label}
+  </button>
+);

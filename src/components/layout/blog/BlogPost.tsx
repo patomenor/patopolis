@@ -1,73 +1,40 @@
 import React from 'react';
 
-import { Classic } from '../../menu/Classic';
-import './page.css';
+import { Icon } from '../../icon/Icon';
+import { BlogShell } from './BlogShell';
 
-type User = {
-  name: string;
-};
+export interface BlogPostProps {
+  /** Texto do link de voltar. */
+  backLabel?: string;
+  /** Destino do link de voltar. Padrão: página inicial do blog. */
+  backHref?: string;
+}
 
-export const BlogPost: React.FC = () => {
-  const [user, setUser] = React.useState<User>();
-
-  return (
+export const BlogPost = ({ backLabel = 'Voltar ao blog', backHref = '/' }: BlogPostProps) => (
+  <BlogShell>
+    <nav className="mx-auto max-w-screen-md px-4 pt-6">
+      <a href={backHref} className="btn btn-ghost btn-sm -ml-3 gap-2">
+        <Icon name="arrow-left" size={12} />
+        {backLabel}
+      </a>
+    </nav>
     <article>
-      <Classic
-        user={user}
-        onLogin={() => setUser({ name: 'Jane Doe' })}
-        onLogout={() => setUser(undefined)}
-        onCreateAccount={() => setUser({ name: 'Jane Doe' })}
-      />
-
-      <section className="storybook-page">
-        <h2>Pages in Storybook</h2>
+      <header className="mx-auto max-w-screen-xl px-4 pt-10 text-center">
+        <p className="opacity-60">2022-04-04</p>
+        <h1 className="text-3xl font-bold sm:text-5xl">7 rules of effective marketing</h1>
+        <p className="mt-4 text-lg opacity-80">You're doing marketing the wrong way.</p>
+      </header>
+      <div className="mx-auto mt-10 max-w-screen-md space-y-6 px-4 py-10 font-serif tracking-wide">
         <p>
-          We recommend building UIs with a{' '}
-          <a href="https://componentdriven.org" target="_blank" rel="noopener noreferrer">
-            <strong>component-driven</strong>
-          </a>{' '}
-          process starting with atomic components and ending with pages.
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto enim maxime sit laudantium! Dolore atque,
+          maxime iusto ut quas distinctio reiciendis animi voluptatibus soluta molestias, mollitia officiis laboriosam
+          illum earum.
         </p>
         <p>
-          Render pages with mock data. This makes it easy to build and review page states without
-          needing to navigate to them in your app. Here are some handy patterns for managing page
-          data in Storybook:
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus similique reiciendis et recusandae
+          provident repellendus rem doloremque eaque error assumenda?
         </p>
-        <ul>
-          <li>
-            Use a higher-level connected component. Storybook helps you compose such data from the
-            "args" of child component stories
-          </li>
-          <li>
-            Assemble data in the page component from your services. You can mock these services out
-            using Storybook.
-          </li>
-        </ul>
-        <p>
-          Get a guided tutorial on component-driven development at{' '}
-          <a href="https://storybook.js.org/tutorials/" target="_blank" rel="noopener noreferrer">
-            Storybook tutorials
-          </a>
-          . Read more in the{' '}
-          <a href="https://storybook.js.org/docs" target="_blank" rel="noopener noreferrer">
-            docs
-          </a>
-          .
-        </p>
-        <div className="tip-wrapper">
-          <span className="tip">Tip</span> Adjust the width of the canvas with the{' '}
-          <svg width="10" height="10" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-            <g fill="none" fillRule="evenodd">
-              <path
-                d="M1.5 5.2h4.8c.3 0 .5.2.5.4v5.1c-.1.2-.3.3-.4.3H1.4a.5.5 0 01-.5-.4V5.7c0-.3.2-.5.5-.5zm0-2.1h6.9c.3 0 .5.2.5.4v7a.5.5 0 01-1 0V4H1.5a.5.5 0 010-1zm0-2.1h9c.3 0 .5.2.5.4v9.1a.5.5 0 01-1 0V2H1.5a.5.5 0 010-1zm4.3 5.2H2V10h3.8V6.2z"
-                id="a"
-                fill="#999"
-              />
-            </g>
-          </svg>
-          Viewports addon in the toolbar
-        </div>
-      </section>
+      </div>
     </article>
-  );
-};
+  </BlogShell>
+);

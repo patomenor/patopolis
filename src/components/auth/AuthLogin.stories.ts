@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { within, userEvent, expect } from '@storybook/test';
 
 import { AuthLogin } from './AuthLogin';
 
@@ -28,11 +27,13 @@ export const Default: Story = {
 export const NoSocial: Story = {
   args: {
     text: 'ex',
+    social: false,
   }
 };
 
 export const WithSocial: Story = {
   args: {
     text: 'ex',
+    social: true,
   }
 };

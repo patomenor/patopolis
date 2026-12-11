@@ -1,56 +1,72 @@
 import React from 'react';
 
 import { Button } from '../form/Button';
-import './classic.css';
 
 type User = {
   name: string;
 };
 
-interface ClassicProps {
+export type MenuLink = {
+  label: string;
+  href: string;
+};
+
+export interface ClassicProps {
+  /** Nome exibido à esquerda. */
+  brand?: string;
+  /** Links de navegação. */
+  links?: Array<MenuLink>;
+  /** Exibe a área de login (Log in / Sign up / Log out). */
+  auth?: boolean;
   user?: User;
   onLogin?: () => void;
   onLogout?: () => void;
   onCreateAccount?: () => void;
 }
 
-export const Classic = ({ user, onLogin, onLogout, onCreateAccount }: ClassicProps) => (
-  <header>
-    <div className="storybook-header">
-      <div>
-        <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-          <g fill="none" fillRule="evenodd">
-            <path
-              d="M10 0h12a10 10 0 0110 10v12a10 10 0 01-10 10H10A10 10 0 010 22V10A10 10 0 0110 0z"
-              fill="#FFF"
-            />
-            <path
-              d="M5.3 10.6l10.4 6v11.1l-10.4-6v-11zm11.4-6.2l9.7 5.5-9.7 5.6V4.4z"
-              fill="#555AB9"
-            />
-            <path
-              d="M27.2 10.6v11.2l-10.5 6V16.5l10.5-6zM15.7 4.4v11L6 10l9.7-5.5z"
-              fill="#91BAF8"
-            />
-          </g>
-        </svg>
-        <h1>Acme</h1>
-      </div>
-      <div>
+/**
+ * Barra de navegação baseada no `navbar` do daisyUI.
+ */
+export const Classic = ({
+  brand = 'Patopolis',
+  links,
+  auth = true,
+  user,
+  onLogin,
+  onLogout,
+  onCreateAccount,
+}: ClassicProps) => (
+  <header className="navbar bg-base-100 border-b border-base-300 px-4">
+    <div className="flex-1">
+      <a href="/" className="text-xl font-bold">
+        {brand}
+      </a>
+    </div>
+    {links && links.length > 0 && (
+      <ul className="menu menu-horizontal px-1">
+        {links.map((link) => (
+          <li key={link.href}>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    )}
+    {auth && (
+      <div className="flex items-center gap-2">
         {user ? (
           <>
-            <span className="welcome">
+            <span className="text-sm">
               Welcome, <b>{user.name}</b>!
             </span>
-            <Button size="small" onClick={onLogout} label="Log out" />
+            <Button size="sm" variant="ghost" onClick={onLogout} label="Log out" />
           </>
         ) : (
           <>
-            <Button size="small" onClick={onLogin} label="Log in" />
-            <Button primary size="small" onClick={onCreateAccount} label="Sign up" />
+            <Button size="sm" variant="ghost" onClick={onLogin} label="Log in" />
+            <Button size="sm" color="primary" onClick={onCreateAccount} label="Sign up" />
           </>
         )}
       </div>
-    </div>
+    )}
   </header>
 );

@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { within, userEvent, expect } from '@storybook/test';
 
 import { FeatureGrid } from './FeatureGrid';
 
@@ -23,7 +22,6 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     img: 'https://placehold.co/200x92',
-    imgRadius: 'rounded-none',
     title: 'What makes us special',
     description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat dolores iure fugit totam iste obcaecati. Consequatur ipsa quod ipsum sequi culpa delectus, cumque id tenetur quibusdam, quos fuga minima.',
     items: [

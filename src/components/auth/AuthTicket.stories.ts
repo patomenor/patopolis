@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { within, userEvent, expect } from '@storybook/test';
 
 import { AuthTicket } from './AuthTicket';
 
@@ -19,14 +18,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const NoIcon: Story = {
+export const Default: Story = {
   args: {
-    text: 'awesomeMaker'
-  }
-};
-
-export const WithIcon: Story = {
-  args: {
-    text: 'awesomeMaker'
+    text: 'Suporte',
   }
 };

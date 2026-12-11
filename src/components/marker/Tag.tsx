@@ -1,19 +1,11 @@
 import React from 'react';
 import { FaHashtag } from 'react-icons/fa';
 
-import { Marker } from './Marker';
+import { Marker, type MarkerProps } from './Marker';
 
+export type TagProps = Omit<MarkerProps, 'icon'>;
 
-interface TagProps {
-  text: string;
-}
-
-export const Tag = ({
-  text,
-  ...props
-}: TagProps) => {
-
-  return (
-    <Marker icon={<FaHashtag />} text={text} />
-  );
-};
+/**
+ * `Marker` com ícone de hashtag.
+ */
+export const Tag = (props: TagProps) => <Marker icon={<FaHashtag />} variant="soft" {...props} />;
