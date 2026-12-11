@@ -1,5 +1,61 @@
 {
   "name": "@patomenor/patopolis",
+  "version": "0.1.0",
+  "description": "UI kit em React com daisyUI 5 e Tailwind CSS 4",
+  "keywords": [
+    "react",
+    "ui-kit",
+    "components",
+    "daisyui",
+    "tailwindcss",
+    "storybook"
+  ],
+  "license": "MIT",
+  "homepage": "https://patopolis.patomenor.net",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patomenor/patopolis.git"
+  },
+  "bugs": {
+    "url": "https://github.com/patomenor/patopolis/issues"
+  },
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "build": "tsup && tailwindcss -i ./src/tailwind.css -o ./dist/style.css --minify",
+    "typecheck": "tsc --noEmit",
+    "deploy": "storybook build && wrangler deploy",
+    "preview": "storybook build && wrangler dev",
+    "prepublishOnly": "bun run typecheck && bun run build"
+  },
+  "dependencies": {
+    "react-icons": "^5.5.0"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20241022.0",
     "@storybook/addon-essentials": "8.6.19",
@@ -23,38 +79,5 @@
     "typescript": "^5.7.3",
     "vite": "^6",
     "wrangler": "^4"
-  },
-  "scripts": {
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
-    "build": "tsup && tailwindcss -i ./src/tailwind.css -o ./dist/style.css --minify",
-    "typecheck": "tsc --noEmit",
-    "deploy": "storybook build && wrangler deploy",
-    "preview": "storybook build && wrangler dev"
-  },
-  "dependencies": {
-    "react-icons": "^5.5.0"
-  },
-  "peerDependencies": {
-    "react": ">=18",
-    "react-dom": ">=18"
-  },
-  "main": "dist/index.cjs",
-  "module": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
-    },
-    "./style.css": "./dist/style.css"
-  },
-  "files": [
-    "dist"
-  ],
-  "sideEffects": [
-    "*.css"
-  ],
-  "type": "module"
+  }
 }
