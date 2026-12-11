@@ -141,7 +141,7 @@ out
 
 # Nuxt.js build / generate output
 .nuxt
-dist
+# dist/ é versionado: instalações direto do GitHub (bun, pnpm) não rodam o prepare
 
 # Gatsby files
 .cache/
