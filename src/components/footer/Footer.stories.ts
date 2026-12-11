@@ -38,3 +38,11 @@ export const Complete: Story = {
 export const Centered: Story = {
   args: { links, socials, center: true },
 };
+
+export const Contained: Story = {
+  args: { links, socials, width: 'md', contained: true },
+};
+
+export const Borderless: Story = {
+  args: { links, socials, borderless: true },
+};

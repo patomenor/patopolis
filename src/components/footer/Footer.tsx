@@ -2,6 +2,7 @@ import React from 'react';
 
 import { cx } from '../types';
 import {
+  FOOTER_LINE,
   FOOTER_WIDTHS,
   FooterCopyright,
   FooterSocials,
@@ -23,6 +24,13 @@ export interface FooterProps {
   center?: boolean;
   /** Largura máxima do conteúdo. Padrão: `xl`. */
   width?: FooterWidth;
+  /**
+   * Limita o rodapé inteiro (inclusive a borda) à largura do conteúdo.
+   * Sem a flag, a borda ocupa a tela toda e só o conteúdo interno é limitado.
+   */
+  contained?: boolean;
+  /** Remove a borda superior. */
+  borderless?: boolean;
 }
 
 /**
@@ -35,12 +43,15 @@ export const Footer = ({
   socials,
   center = false,
   width = 'xl',
+  contained = false,
+  borderless = false,
 }: FooterProps) => (
-  <footer className="border-t border-base-300 bg-base-100 text-base-content">
+  <footer className={cx('bg-base-100 text-base-content', contained ? 'px-4' : !borderless && FOOTER_LINE)}>
     <div
       className={cx(
-        'mx-auto flex flex-col items-center gap-4 px-4 py-6 text-sm',
+        'mx-auto flex flex-col items-center gap-4 py-6 text-sm',
         FOOTER_WIDTHS[width],
+        contained ? !borderless && FOOTER_LINE : 'px-4',
         !center && 'sm:flex-row sm:justify-between',
       )}
     >

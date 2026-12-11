@@ -11,6 +11,9 @@ export const FOOTER_WIDTHS = {
 
 export type FooterWidth = keyof typeof FOOTER_WIDTHS;
 
+/** Linha divisória do rodapé. */
+export const FOOTER_LINE = 'border-t border-base-300';
+
 export type FooterLink = {
   label: string;
   href: string;

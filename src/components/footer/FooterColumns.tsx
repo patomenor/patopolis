@@ -3,6 +3,7 @@ import React from 'react';
 import { Icon } from '../icon/Icon';
 import { cx } from '../types';
 import {
+  FOOTER_LINE,
   FOOTER_WIDTHS,
   FooterCopyright,
   FooterSocials,
@@ -31,6 +32,13 @@ export interface FooterColumnsProps {
   year?: number;
   /** Largura máxima do conteúdo. Padrão: `xl`. */
   width?: FooterWidth;
+  /**
+   * Limita o rodapé inteiro (inclusive a borda) à largura do conteúdo.
+   * Sem a flag, a borda ocupa a tela toda e só o conteúdo interno é limitado.
+   */
+  contained?: boolean;
+  /** Remove a borda superior. */
+  borderless?: boolean;
 }
 
 /**
@@ -45,34 +53,49 @@ export const FooterColumns = ({
   socials,
   year = new Date().getFullYear(),
   width = 'xl',
-}: FooterColumnsProps) => (
-  <footer className="border-t border-base-300 bg-base-200 text-base-content">
-    <div className={cx('footer mx-auto gap-10 px-4 py-10 sm:footer-horizontal', FOOTER_WIDTHS[width])}>
-      <aside className="max-w-xs">
-        <a href="/" className="flex items-center gap-3">
-          {logo}
-          <span className="text-xl font-bold">{brand}</span>
-        </a>
-        {slogan && <p className="opacity-70">{slogan}</p>}
-      </aside>
+  contained = false,
+  borderless = false,
+}: FooterColumnsProps) => {
+  const padding = contained ? undefined : 'px-4';
 
-      {columns.map((column) => (
-        <nav key={column.title}>
-          <h6 className="footer-title">{column.title}</h6>
-          {column.links.map((link) => (
-            <a key={link.href + link.label} href={link.href} className="link link-hover">
-              {link.label}
+  return (
+    <footer className={cx('bg-base-200 text-base-content', contained ? 'px-4' : !borderless && FOOTER_LINE)}>
+      <div className={cx('mx-auto', FOOTER_WIDTHS[width], contained && !borderless && FOOTER_LINE)}>
+        <div className={cx('footer gap-10 py-10 sm:footer-horizontal', padding)}>
+          <aside className="max-w-xs">
+            <a href="/" className="flex items-center gap-3">
+              {logo}
+              <span className="text-xl font-bold">{brand}</span>
             </a>
-          ))}
-        </nav>
-      ))}
-    </div>
+            {slogan && <p className="opacity-70">{slogan}</p>}
+          </aside>
 
-    <div className="border-t border-base-300">
-      <div className={cx('mx-auto flex flex-col items-center gap-4 px-4 py-4 text-sm sm:flex-row sm:justify-between', FOOTER_WIDTHS[width])}>
-        <FooterCopyright year={year} brand={brand} />
-        <FooterSocials socials={socials} />
+          {columns.map((column) => (
+            <nav key={column.title}>
+              <h6 className="footer-title">{column.title}</h6>
+              {column.links.map((link) => (
+                <a key={link.href + link.label} href={link.href} className="link link-hover">
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          ))}
+        </div>
       </div>
-    </div>
-  </footer>
-);
+
+      <div className={cx(!contained && FOOTER_LINE)}>
+        <div
+          className={cx(
+            'mx-auto flex flex-col items-center gap-4 py-4 text-sm sm:flex-row sm:justify-between',
+            FOOTER_WIDTHS[width],
+            padding,
+            contained && FOOTER_LINE,
+          )}
+        >
+          <FooterCopyright year={year} brand={brand} />
+          <FooterSocials socials={socials} />
+        </div>
+      </div>
+    </footer>
+  );
+};

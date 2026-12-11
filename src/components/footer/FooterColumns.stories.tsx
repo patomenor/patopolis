@@ -66,3 +66,11 @@ export const CustomLogo: Story = {
 export const WithoutSocials: Story = {
   args: { socials: undefined },
 };
+
+export const Contained: Story = {
+  args: { width: 'lg', contained: true },
+};
+
+export const Borderless: Story = {
+  args: { borderless: true },
+};
