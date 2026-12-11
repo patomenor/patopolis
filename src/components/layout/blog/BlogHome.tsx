@@ -12,7 +12,7 @@ const POSTS = [
 ];
 
 export const BlogHome = () => (
-  <BlogShell>
+  <BlogShell menu={false}>
     <BannerHero title="Blog" description="Notas sobre desenvolvimento, design e infraestrutura." tone="gradient" />
     <div className="mx-auto max-w-screen-md space-y-4 px-4 pb-16">
       {POSTS.map((post) => (

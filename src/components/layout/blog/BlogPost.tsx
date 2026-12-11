@@ -3,7 +3,7 @@ import React from 'react';
 import { BlogShell } from './BlogShell';
 
 export const BlogPost = () => (
-  <BlogShell>
+  <BlogShell menu={false}>
     <article>
       <header className="mx-auto max-w-screen-xl px-4 pt-16 text-center">
         <p className="opacity-60">2022-04-04</p>

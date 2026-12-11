@@ -14,9 +14,9 @@ const BLOG_SOCIALS = [
   { icon: 'mastodon' as const, href: 'https://mastodon.social/@username', label: 'Mastodon' },
 ];
 
-/** Estrutura das páginas do blog: menu único, sem login. */
-export const BlogShell = ({ children }: { children: React.ReactNode }) => (
-  <PageShell links={BLOG_LINKS} auth={false} footer={<Footer socials={BLOG_SOCIALS} />}>
+/** Estrutura das páginas do blog: menu único (opcional), sem login. */
+export const BlogShell = ({ children, menu = true }: { children: React.ReactNode; menu?: boolean }) => (
+  <PageShell menu={menu} links={BLOG_LINKS} auth={false} footer={<Footer socials={BLOG_SOCIALS} />}>
     {children}
   </PageShell>
 );
