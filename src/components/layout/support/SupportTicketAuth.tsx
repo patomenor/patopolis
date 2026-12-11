@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { AuthTicket } from '../../auth/AuthTicket';
-import { PageShell } from '../PageShell';
+import { PageShell } from '../../page/PageShell';
 
 export const SupportTicketAuth = () => (
   <PageShell>

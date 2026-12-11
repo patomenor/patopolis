@@ -4,7 +4,7 @@ import { BannerCta } from '../../banner/BannerCta';
 import { BannerSplit } from '../../banner/BannerSplit';
 import { FeatureGrid } from '../../feature/FeatureGrid';
 import { FooterColumns } from '../../footer/FooterColumns';
-import { PageShell } from '../PageShell';
+import { PageShell } from '../../page/PageShell';
 
 const description =
   'Lorem ipsum dolor sit amet consectetur adipisicing elit. Error cumque tempore est ab possimus quisquam reiciendis.';
