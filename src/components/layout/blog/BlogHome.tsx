@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { BannerHero } from '../../banner/BannerHero';
-import { BannerNewsletter } from '../../banner/BannerNewsletter';
 import { Tag } from '../../marker/Tag';
 import { BlogShell } from './BlogShell';
 
@@ -12,8 +11,8 @@ const POSTS = [
 ];
 
 export const BlogHome = () => (
-  <BlogShell menu={false}>
-    <BannerHero title="Blog" description="Notas sobre desenvolvimento, design e infraestrutura." tone="gradient" />
+  <BlogShell>
+    <BannerHero title="Blog" description="Notas sobre desenvolvimento, design e infraestrutura." />
     <div className="mx-auto max-w-screen-md space-y-4 px-4 pb-16">
       {POSTS.map((post) => (
         <article key={post.title} className="card bg-base-200">
@@ -29,6 +28,5 @@ export const BlogHome = () => (
         </article>
       ))}
     </div>
-    <BannerNewsletter title="Receba os novos posts" tone="muted" />
   </BlogShell>
 );
