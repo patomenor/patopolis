@@ -12,6 +12,7 @@ const socials = [
   { icon: 'github' as const, href: 'https://github.com/username', label: 'GitHub' },
   { icon: 'mastodon' as const, href: 'https://mastodon.social/@username', label: 'Mastodon' },
   { icon: 'linkedin' as const, href: 'https://linkedin.com/in/username', label: 'LinkedIn' },
+  { icon: 'rss' as const, href: '/feed.xml', label: 'RSS' },
 ];
 
 const meta = {

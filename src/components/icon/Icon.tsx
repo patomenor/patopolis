@@ -8,6 +8,7 @@ import {
   FaWhatsapp, FaEnvelope, FaGlobeAmericas,
   FaCheckCircle, FaTools, FaExclamationCircle, FaTimesCircle, FaQuestionCircle,
   FaArrowUp, FaArrowLeft,
+  FaRss,
 } from 'react-icons/fa';
 import { FiMonitor } from 'react-icons/fi';
 
@@ -30,6 +31,7 @@ const icons = {
   question: FaQuestionCircle,
   'arrow-up': FaArrowUp,
   'arrow-left': FaArrowLeft,
+  rss: FaRss,
 } satisfies Record<string, IconType>;
 
 export type IconName = keyof typeof icons;
