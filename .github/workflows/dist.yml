@@ -1,0 +1,28 @@
+name: Verifica dist
+
+# A pasta dist/ é versionada para que projetos instalem o pacote direto do
+# GitHub com qualquer gerenciador (o bun não roda o prepare de dependências git).
+# Este job falha se o dist/ não corresponder ao código-fonte.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  dist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run build
+      - name: dist/ atualizado
+        run: |
+          if [ -n "$(git status --porcelain dist)" ]; then
+            git status --short dist
+            echo "dist/ desatualizado: rode 'bun run build' e faça commit."
+            exit 1
+          fi
