@@ -4,6 +4,9 @@ import { Icon, type IconName } from '../icon/Icon';
 
 /** Largura máxima do conteúdo do rodapé (acompanha o container da página). */
 export const FOOTER_WIDTHS = {
+  /** Mesma largura do container do site (`max-w-7xl`). */
+  site: 'max-w-2xl sm:px-6 lg:max-w-7xl lg:px-8',
+  sm: 'max-w-screen-sm sm:px-6',
   md: 'max-w-screen-md',
   lg: 'max-w-screen-lg',
   xl: 'max-w-screen-xl',

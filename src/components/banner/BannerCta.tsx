@@ -22,7 +22,7 @@ export const BannerCta = ({ title, description, actions, tone = 'primary' }: Ban
       )}
     >
       <div className="flex-1">
-        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+        <h2 className="text-2xl font-medium tracking-tight sm:text-3xl">{title}</h2>
         {description && <p className="mt-2 opacity-80">{description}</p>}
       </div>
       <BannerActions actions={actions} tone={tone} className="justify-center" />

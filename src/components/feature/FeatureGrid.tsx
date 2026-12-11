@@ -20,10 +20,10 @@ export interface FeatureGridProps {
  */
 export const FeatureGrid = ({ img, title, description, items }: FeatureGridProps) => (
   <section className="bg-neutral text-neutral-content">
-    <div className="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+    <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-20 lg:max-w-7xl lg:px-8">
       <div className="grid gap-8 md:grid-cols-3">
         <div className="md:col-span-2">
-          <h2 className="text-3xl font-bold sm:text-4xl">{title}</h2>
+          <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">{title}</h2>
           <p className="mt-4 opacity-80">{description}</p>
         </div>
         {img && (
@@ -39,7 +39,7 @@ export const FeatureGrid = ({ img, title, description, items }: FeatureGridProps
               {item.icon ?? <FaGraduationCap />}
             </span>
             <div>
-              <h3 className="text-lg font-bold">{item.title}</h3>
+              <h3 className="text-lg font-medium">{item.title}</h3>
               <p className="mt-1 text-sm opacity-80">{item.description}</p>
             </div>
           </div>

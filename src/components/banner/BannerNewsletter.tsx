@@ -31,11 +31,11 @@ export const BannerNewsletter = ({
   tone = 'gradient',
   onSubmit,
 }: BannerNewsletterProps) => (
-  <section className={cx('hero py-16 lg:py-24', TONES[tone])}>
+  <section className={cx('hero py-16 sm:py-20', TONES[tone])}>
     <div className="hero-content w-full max-w-screen-lg text-center">
       <div className="w-full max-w-3xl">
         <BannerEyebrow badge={badge} text={announcement} />
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">{title}</h2>
+        <h2 className="text-3xl font-medium tracking-tight sm:text-4xl lg:text-5xl">{title}</h2>
         {description && <p className="mt-6 text-lg opacity-80">{description}</p>}
         <form
           className="join mx-auto mt-8 flex w-full max-w-md"

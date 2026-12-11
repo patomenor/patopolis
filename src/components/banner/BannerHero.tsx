@@ -28,11 +28,11 @@ export const BannerHero = ({
   tone = 'base',
   align = 'center',
 }: BannerHeroProps) => (
-  <section className={cx('hero py-16 lg:py-24', TONES[tone])}>
+  <section className={cx('hero py-16 sm:py-20', TONES[tone])}>
     <div className={cx('hero-content w-full max-w-screen-lg', align === 'center' ? 'text-center' : 'justify-start text-left')}>
       <div className="max-w-3xl">
         <BannerEyebrow badge={badge} text={announcement} />
-        <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl">{title}</h1>
+        <h1 className="text-4xl font-medium tracking-tight md:text-5xl lg:text-6xl">{title}</h1>
         {description && <p className="mt-6 text-lg opacity-80">{description}</p>}
         <BannerActions actions={actions} tone={tone} className={cx('mt-8', align === 'center' && 'justify-center')} />
       </div>

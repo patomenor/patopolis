@@ -21,7 +21,7 @@ export const BannerBackground = ({ title, description, actions, img, badge, anno
     <div className="hero-content max-w-screen-lg py-16 text-center text-neutral-content">
       <div className="max-w-3xl">
         <BannerEyebrow badge={badge} text={announcement} />
-        <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl">{title}</h1>
+        <h1 className="text-4xl font-medium tracking-tight md:text-5xl lg:text-6xl">{title}</h1>
         {description && <p className="mt-6 text-lg opacity-80">{description}</p>}
         <BannerActions actions={actions} tone="neutral" className="mt-8 justify-center" />
       </div>
