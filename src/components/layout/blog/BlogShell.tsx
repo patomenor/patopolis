@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { Footer } from '../../footer/Footer';
-import { PageShell } from '../PageShell';
+import { PageShell } from '../../page/PageShell';
 
 const BLOG_SOCIALS = [
   { icon: 'github' as const, href: 'https://github.com/username', label: 'GitHub' },
