@@ -2,6 +2,15 @@ import React from 'react';
 
 import { Icon, type IconName } from '../icon/Icon';
 
+/** Largura máxima do conteúdo do rodapé (acompanha o container da página). */
+export const FOOTER_WIDTHS = {
+  md: 'max-w-screen-md',
+  lg: 'max-w-screen-lg',
+  xl: 'max-w-screen-xl',
+} as const;
+
+export type FooterWidth = keyof typeof FOOTER_WIDTHS;
+
 export type FooterLink = {
   label: string;
   href: string;

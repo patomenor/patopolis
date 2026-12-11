@@ -1,7 +1,15 @@
 import React from 'react';
 
 import { Icon } from '../icon/Icon';
-import { FooterCopyright, FooterSocials, type FooterLink, type FooterSocial } from './shared';
+import { cx } from '../types';
+import {
+  FOOTER_WIDTHS,
+  FooterCopyright,
+  FooterSocials,
+  type FooterLink,
+  type FooterSocial,
+  type FooterWidth,
+} from './shared';
 
 export type FooterColumn = {
   title: string;
@@ -21,6 +29,8 @@ export interface FooterColumnsProps {
   socials?: Array<FooterSocial>;
   /** Ano do copyright. Padrão: ano atual. */
   year?: number;
+  /** Largura máxima do conteúdo. Padrão: `xl`. */
+  width?: FooterWidth;
 }
 
 /**
@@ -34,9 +44,10 @@ export const FooterColumns = ({
   columns,
   socials,
   year = new Date().getFullYear(),
+  width = 'xl',
 }: FooterColumnsProps) => (
   <footer className="border-t border-base-300 bg-base-200 text-base-content">
-    <div className="footer mx-auto max-w-screen-xl gap-10 px-4 py-10 sm:footer-horizontal">
+    <div className={cx('footer mx-auto gap-10 px-4 py-10 sm:footer-horizontal', FOOTER_WIDTHS[width])}>
       <aside className="max-w-xs">
         <a href="/" className="flex items-center gap-3">
           {logo}
@@ -58,7 +69,7 @@ export const FooterColumns = ({
     </div>
 
     <div className="border-t border-base-300">
-      <div className="mx-auto flex max-w-screen-xl flex-col items-center gap-4 px-4 py-4 text-sm sm:flex-row sm:justify-between">
+      <div className={cx('mx-auto flex flex-col items-center gap-4 px-4 py-4 text-sm sm:flex-row sm:justify-between', FOOTER_WIDTHS[width])}>
         <FooterCopyright year={year} brand={brand} />
         <FooterSocials socials={socials} />
       </div>

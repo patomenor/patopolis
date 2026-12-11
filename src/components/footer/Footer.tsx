@@ -1,9 +1,16 @@
 import React from 'react';
 
 import { cx } from '../types';
-import { FooterCopyright, FooterSocials, type FooterLink, type FooterSocial } from './shared';
+import {
+  FOOTER_WIDTHS,
+  FooterCopyright,
+  FooterSocials,
+  type FooterLink,
+  type FooterSocial,
+  type FooterWidth,
+} from './shared';
 
-export type { FooterLink, FooterSocial } from './shared';
+export type { FooterLink, FooterSocial, FooterWidth } from './shared';
 
 export interface FooterProps {
   /** Nome exibido no copyright. */
@@ -14,6 +21,8 @@ export interface FooterProps {
   socials?: Array<FooterSocial>;
   /** Centraliza tudo em uma coluna. */
   center?: boolean;
+  /** Largura máxima do conteúdo. Padrão: `xl`. */
+  width?: FooterWidth;
 }
 
 /**
@@ -25,11 +34,13 @@ export const Footer = ({
   links,
   socials,
   center = false,
+  width = 'xl',
 }: FooterProps) => (
   <footer className="border-t border-base-300 bg-base-100 text-base-content">
     <div
       className={cx(
-        'mx-auto flex max-w-screen-xl flex-col items-center gap-4 px-4 py-6 text-sm',
+        'mx-auto flex flex-col items-center gap-4 px-4 py-6 text-sm',
+        FOOTER_WIDTHS[width],
         !center && 'sm:flex-row sm:justify-between',
       )}
     >

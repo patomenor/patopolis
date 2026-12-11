@@ -12,8 +12,8 @@ export interface BlogPostProps {
 
 export const BlogPost = ({ backLabel = 'Voltar ao blog', backHref = '/' }: BlogPostProps) => (
   <BlogShell>
-    <nav className="mx-auto max-w-screen-xl px-4 pt-6">
-      <a href={backHref} className="btn btn-ghost btn-sm gap-2">
+    <nav className="mx-auto max-w-screen-md px-4 pt-6">
+      <a href={backHref} className="btn btn-ghost btn-sm -ml-3 gap-2">
         <Icon name="arrow-left" size={12} />
         {backLabel}
       </a>
