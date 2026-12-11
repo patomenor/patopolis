@@ -35,6 +35,8 @@ export type { FeatureGridProps, FeatureItem } from './components/feature/Feature
 // Footer
 export { Footer } from './components/footer/Footer';
 export type { FooterLink, FooterProps, FooterSocial } from './components/footer/Footer';
+export { FooterColumns } from './components/footer/FooterColumns';
+export type { FooterColumn, FooterColumnsProps } from './components/footer/FooterColumns';
 
 // Form
 export { Button } from './components/form/Button';

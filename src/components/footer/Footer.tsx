@@ -1,20 +1,9 @@
 import React from 'react';
 
-import { Icon, type IconName } from '../icon/Icon';
 import { cx } from '../types';
+import { FooterCopyright, FooterSocials, type FooterLink, type FooterSocial } from './shared';
 
-export type FooterLink = {
-  label: string;
-  href: string;
-};
-
-export type FooterSocial = {
-  /** Nome do ícone (ver componente `Icon`). */
-  icon: IconName;
-  href: string;
-  /** Texto acessível do link. */
-  label: string;
-};
+export type { FooterLink, FooterSocial } from './shared';
 
 export interface FooterProps {
   /** Nome exibido no copyright. */
@@ -44,9 +33,7 @@ export const Footer = ({
         !center && 'sm:flex-row sm:justify-between',
       )}
     >
-      <p className="opacity-60">
-        © {year} {brand}
-      </p>
+      <FooterCopyright year={year} brand={brand} />
 
       {links && links.length > 0 && (
         <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
@@ -58,23 +45,7 @@ export const Footer = ({
         </nav>
       )}
 
-      {socials && socials.length > 0 && (
-        <nav className="flex gap-1">
-          {socials.map((social) => (
-            <a
-              key={social.href}
-              href={social.href}
-              aria-label={social.label}
-              title={social.label}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-ghost btn-sm btn-square"
-            >
-              <Icon name={social.icon} size={16} />
-            </a>
-          ))}
-        </nav>
-      )}
+      <FooterSocials socials={socials} />
     </div>
   </footer>
 );

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Footer, type FooterProps } from '../footer/Footer';
+import { Footer } from '../footer/Footer';
 import { Classic, type MenuLink } from '../menu/Classic';
 
 type User = {
@@ -13,14 +13,14 @@ export interface PageShellProps {
   links?: Array<MenuLink>;
   /** Exibe login simulado no menu. */
   auth?: boolean;
-  /** Props do rodapé. */
-  footer?: FooterProps;
+  /** Rodapé da página. Padrão: `Footer` minimalista. */
+  footer?: React.ReactNode;
 }
 
 /**
  * Estrutura comum das páginas: navbar `Classic` + conteúdo + `Footer`.
  */
-export const PageShell = ({ children, links, auth = true, footer }: PageShellProps) => {
+export const PageShell = ({ children, links, auth = true, footer = <Footer /> }: PageShellProps) => {
   const [user, setUser] = React.useState<User>();
 
   return (
@@ -34,7 +34,7 @@ export const PageShell = ({ children, links, auth = true, footer }: PageShellPro
         onCreateAccount={() => setUser({ name: 'Jane Doe' })}
       />
       <main className="flex-1">{children}</main>
-      <Footer {...footer} />
+      {footer}
     </div>
   );
 };
