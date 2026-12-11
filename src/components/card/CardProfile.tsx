@@ -1,17 +1,13 @@
 import React from 'react';
 
 import { cx } from '../types';
+import { LinkSectionItem, type LinkSection } from './linkSections';
 
 const RADIUS = {
   none: 'rounded-none',
   box: 'rounded-box',
   full: 'rounded-full',
 } as const;
-
-type Links = {
-  section: string;
-  items: Array<string>;
-}
 
 type FooterLinks = {
   url: string;
@@ -46,21 +42,8 @@ export interface CardProfileProps {
   /**
    * Seções de links (e-mail, git, redes sociais...)
    */
-  links: Array<Links>;
+  links: Array<LinkSection>;
 }
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const toHref = (value: string) => {
-  if (EMAIL_RE.test(value)) return `mailto:${value}`;
-  if (/^[a-z][a-z0-9+.-]*:/i.test(value)) return value;
-  return `https://${value}`;
-};
-
-const toLabel = (value: string, maskEmail: boolean) =>
-  maskEmail && EMAIL_RE.test(value)
-    ? value.replace('@', ' [at] ').replace(/\./g, ' [dot] ')
-    : value;
 
 /**
  * Cartão de perfil com bio, seções de links e rodapé
@@ -76,25 +59,9 @@ export const CardProfile = ({
 }: CardProfileProps) => {
 
   const imgClassNames = cx('inline-block h-40', RADIUS[imgRadius]);
-  const parsedLinks = links.map((item: Links) => {
-
-    const sectionItems = item.items.map((value: string) => (
-      <li key={value}>
-        <a href={toHref(value)} className="link link-primary link-hover">
-          {toLabel(value, maskEmail)}
-        </a>
-      </li>
-    ));
-
-    return (
-      <div key={item.section} className="py-2">
-        <dt className="text-sm font-bold">{item.section}</dt>
-        <dd className="text-sm">
-          <ul>{sectionItems}</ul>
-        </dd>
-      </div>
-    );
-  });
+  const parsedLinks = links.map((item) => (
+    <LinkSectionItem key={item.section} item={item} maskEmail={maskEmail} className="py-2" />
+  ));
 
   const parsedfooterLinks = footerLinks.map((item: FooterLinks, index: number) => (
     <React.Fragment key={item.url}>

@@ -27,6 +27,9 @@ export type { BannerAction, BannerTone } from './components/banner/shared';
 // Card
 export { CardProfile } from './components/card/CardProfile';
 export type { CardProfileProps } from './components/card/CardProfile';
+export { CardLinkColumns } from './components/card/CardLinkColumns';
+export type { CardLinkColumnsProps } from './components/card/CardLinkColumns';
+export type { LinkSection } from './components/card/linkSections';
 
 // Feature
 export { FeatureGrid } from './components/feature/FeatureGrid';
